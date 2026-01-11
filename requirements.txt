@@ -1,0 +1,51 @@
+# AI Game Studio Requirements - 100% FREE VERSION
+# No API keys required! Uses local AI models via Ollama
+
+# ============================================================================
+# CORE DEPENDENCIES (Required)
+# ============================================================================
+
+# Local AI (replaces paid APIs)
+ollama>=0.4.4
+
+# Hardware detection (auto-selects best AI models for your system)
+psutil>=6.1.1
+
+# Configuration and data models
+pydantic>=2.10.4
+pyyaml>=6.0.2
+python-dotenv>=1.0.1
+
+# Async and networking
+aiohttp>=3.11.11
+
+# Logging
+structlog>=24.4.0
+
+# Image generation (2D sprites)
+pillow>=11.0.0
+
+# Game engine
+pygame>=2.5.0
+
+# GUI (Windows desktop application)
+customtkinter>=5.2.2
+pillow>=11.0.0  # Already included, used by both GUI and sprites
+
+# Document parsing (for story upload feature)
+python-docx>=1.1.2  # For .docx files
+PyPDF2>=3.0.1  # For PDF files
+pypandoc>=1.13  # For .doc files (legacy Word)
+
+# ============================================================================
+# OPTIONAL DEPENDENCIES
+# ============================================================================
+
+# Optional: Only if you want to use paid APIs instead of free local models (NOT RECOMMENDED)
+# anthropic>=0.39.0
+
+# Development tools (optional)
+# pytest>=8.3.4
+# pytest-asyncio>=0.24.0
+# black>=24.10.0
+# ruff>=0.8.4

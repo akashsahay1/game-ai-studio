@@ -1,0 +1,44 @@
+[tool.poetry]
+name = "ai-game-studio"
+version = "0.1.0"
+description = "AI-powered game creation platform that generates playable games from natural language descriptions"
+authors = ["Akash"]
+readme = "README.md"
+packages = [{include = "orchestrator"}, {include = "agents"}, {include = "engines"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+ollama = "^0.4.4"
+psutil = "^6.1.1"
+pydantic = "^2.10.4"
+pyyaml = "^6.0.2"
+aiohttp = "^3.11.11"
+structlog = "^24.4.0"
+python-dotenv = "^1.0.1"
+pillow = "^11.0.0"
+pygame = "^2.5.0"
+
+[tool.poetry.group.optional.dependencies]
+# Optional: For those who want to use paid APIs instead of local models
+anthropic = "^0.39.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.4"
+pytest-asyncio = "^0.24.0"
+black = "^24.10.0"
+ruff = "^0.8.4"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+ai-game-studio = "orchestrator.main:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']

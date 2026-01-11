@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where:*)",
+      "Bash(dir \"C:\\\\Program Files\\\\Epic Games\")",
+      "Bash(dir \"C:\\\\Program Files \\(x86\\)\\\\Epic Games\")",
+      "Bash(dir:*)",
+      "Bash(python truncate_plan.py:*)",
+      "Bash(pip install:*)",
+      "Bash(ollama list:*)",
+      "Bash(python:*)",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(ollama pull:*)",
+      "Bash(powershell -Command \"Get-ChildItem -File | Select-Object Name, Length\")",
+      "Bash(powershell -Command \"Move-Item -Path ''ai-game-studio\\\\*'' -Destination ''.'' -Force\")",
+      "Bash(powershell -Command \"Get-Content ''C:\\\\Users\\\\Akash\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Akash-Desktop-thelosttemple\\\\tasks\\\\b7f16cc.output'' -Tail 1\")",
+      "Bash(powershell:*)",
+      "Bash(timeout 3 powershell:*)",
+      "Bash(taskkill:*)",
+      "Bash(start python gui_app_professional.py:*)",
+      "Bash(timeout:*)",
+      "WebSearch",
+      "WebFetch(domain:pixabay.com)",
+      "WebFetch(domain:www.pexels.com)",
+      "Bash(exit 0)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git reset:*)"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+# The Lost Temple - Full 3D FPS Game Definition
+# This is the ambitious Phase 3 target
+
+game_title: "The Lost Temple"
+
+genre: "3D First-Person Mystery/Puzzle/Action"
+
+story_summary: |
+  You are Dr. Elena Reyes, an archaeologist searching for the Lost Temple of Ananta
+  for 15 years - ever since your mentor, Professor David Chen, disappeared during an
+  expedition. His recently discovered journal leads you to the temple entrance.
+
+  As you explore deeper, you discover the temple is a prison containing manifestations
+  of guilt, sorrow, and regret. Bodies of recent mercenaries lie dead from traps and
+  shadow creatures emerging from walls.
+
+  You find Professor Chen alive but changed, fighting to keep the darkness contained.
+  He explains the temple doesn't imprison a monster - it imprisons emotions given form.
+
+  Through puzzles, you help Chen complete an ancient ritual of forgiveness. The temple
+  transforms from dark and oppressive to beautiful and bright. Shadow creatures fade.
+  You both walk out together into sunlight, reunited.
+
+  TWIST: Final scene shows Chen's journal dated YESTERDAY: "If you're reading this Elena,
+  I'm sorry. The temple took me three days ago. Don't come looking." You've been deceived.
+
+gameplay_elements:
+  - movement:
+      walk: true
+      sprint: true
+      crouch: true
+      lean: true
+  - combat:
+      weapons:
+        - pistol:
+            damage: 20
+            fire_rate: "semi-auto"
+            magazine_size: 12
+        - shotgun:
+            damage: 80
+            fire_rate: "pump-action"
+            magazine_size: 6
+      enemies:
+        - shadow_creature:
+            health: 60
+            type: "melee"
+            weak_point: true
+        - shadow_stalker:
+            health: 100
+            type: "ranged"
+            abilities: ["teleport", "dodge"]
+        - the_amalgam:
+            health: 500
+            type: "boss"
+            phases: 3
+  - puzzles:
+      - light_reflection: "Rotate mirrors to direct light"
+      - crystal_power: "Find and place 3 crystals"
+      - platform_alignment: "Rotate platforms to create path"
+      - ritual_assembly: "Complete forgiveness ritual"
+  - exploration:
+      areas: 11
+      collectibles:
+        - journal_pages: 10
+        - stone_tablets: 5
+  - mechanics:
+      flashlight: true
+      health_pickups: 6
+      ammo_scarcity: true
+
+art_style: "Dark atmospheric temple, realistic with mystical elements, Uncharted-like, detailed stone textures"
+
+audio_mood: "mysterious, tense, emotional, epic orchestral for boss, triumphant for false ending, unsettling for twist"
+
+target_duration: "60-90 minutes"
+
+difficulty: "medium"
+
+custom_mechanics: "Temple visual transformation system - same areas look beautiful after ritual"
+
+special_requirements: "Phase 3 target - requires 3D asset generation, advanced AI, cinematics"
