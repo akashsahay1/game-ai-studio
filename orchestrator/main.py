@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from config.game_definition import GameDefinition
-from config.ai_client import AIClient
+from config.local_ai_client import LocalAIClient as AIClient
 
 logger = structlog.get_logger()
 

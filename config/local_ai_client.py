@@ -97,11 +97,11 @@ class LocalAIClient:
 
             if self.model.lower() not in models:
                 print("\n" + "=" * 70)
-                print(f"📥 AUTO-DOWNLOADING AI MODEL: {self.model}")
+                print(f"[DOWNLOAD] AUTO-DOWNLOADING AI MODEL: {self.model}")
                 print("=" * 70)
-                print(f"\n⏳ This is a ONE-TIME download (~4.7 GB)")
-                print("⚡ After this, everything runs instantly and FREE!")
-                print("☕ Grab a coffee - this might take 5-10 minutes...\n")
+                print(f"\n[INFO] This is a ONE-TIME download (~4.7 GB)")
+                print("[INFO] After this, everything runs instantly and FREE!")
+                print("[INFO] Grab a coffee - this might take 5-10 minutes...\n")
 
                 logger.info(
                     "model_auto_downloading",
@@ -119,18 +119,21 @@ class LocalAIClient:
                     errors='replace'  # Replace characters that can't be decoded
                 )
 
-                # Show progress
+                # Show progress (filter out Unicode spinner chars for Windows)
                 for line in download_process.stdout:
-                    print(f"   {line.strip()}")
+                    # Remove Unicode characters that Windows console can't handle
+                    safe_line = line.encode('ascii', errors='ignore').decode('ascii').strip()
+                    if safe_line and not safe_line.startswith('pulling manifest'):
+                        print(f"   {safe_line}")
 
                 download_process.wait()
 
                 if download_process.returncode == 0:
                     print("\n" + "=" * 70)
-                    print(f"✅ MODEL DOWNLOADED: {self.model}")
+                    print(f"[SUCCESS] MODEL DOWNLOADED: {self.model}")
                     print("=" * 70)
-                    print("\n🎉 Setup complete! You can now generate unlimited games for FREE!")
-                    print("💰 No API keys, no costs, no limits.\n")
+                    print("\n[INFO] Setup complete! You can now generate unlimited games for FREE!")
+                    print("[INFO] No API keys, no costs, no limits.\n")
                     logger.info("model_downloaded_successfully", model=self.model)
                 else:
                     raise RuntimeError(f"Failed to download model: {self.model}")
@@ -148,6 +151,7 @@ class LocalAIClient:
         prompt: str,
         system: Optional[str] = None,
         temperature: float = 0.7,
+        num_predict: Optional[int] = None,
     ) -> str:
         """
         Generate text using local Ollama model.
@@ -156,6 +160,7 @@ class LocalAIClient:
             prompt: The user prompt
             system: Optional system prompt
             temperature: Sampling temperature (0.0 to 1.0)
+            num_predict: Maximum number of tokens to generate
 
         Returns:
             Generated text
@@ -173,11 +178,16 @@ class LocalAIClient:
                 messages.append({"role": "system", "content": system})
             messages.append({"role": "user", "content": prompt})
 
+            # Build options
+            options = {"temperature": temperature}
+            if num_predict:
+                options["num_predict"] = num_predict
+
             # Call Ollama
             response = ollama.chat(
                 model=self.model,
                 messages=messages,
-                options={"temperature": temperature},
+                options=options,
             )
 
             response_text = response["message"]["content"]

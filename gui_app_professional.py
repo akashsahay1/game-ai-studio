@@ -197,6 +197,26 @@ class AIGameStudioProfessional:
         self.theme_switch.pack(side="left")
         self.theme_switch.select()
 
+        # Debug logs toggle button
+        self.logs_button = ctk.CTkButton(
+            settings_frame,
+            text="📋 Show Logs",
+            command=self.toggle_logs,
+            width=100,
+            height=28,
+            font=ctk.CTkFont(size=11),
+            fg_color=COLORS["glass_btn"],
+            hover_color=COLORS["glass_btn_hover"],
+            border_width=1,
+            border_color=COLORS["glass_border"],
+            corner_radius=6
+        )
+        self.logs_button.pack(side="left", padx=10)
+
+        # Logs window (hidden by default)
+        self.logs_visible = False
+        self.logs_window = None
+
         # Main content area
         self.main_frame = ctk.CTkFrame(
             self.window,
@@ -220,6 +240,57 @@ class AIGameStudioProfessional:
                     fg_color="transparent",
                     text_color=COLORS["text_secondary"]
                 )
+
+    def toggle_logs(self):
+        """Toggle the debug logs window."""
+        if self.logs_visible:
+            # Hide logs
+            if self.logs_window:
+                self.logs_window.destroy()
+                self.logs_window = None
+            self.logs_visible = False
+            self.logs_button.configure(text="📋 Show Logs")
+        else:
+            # Show logs
+            self.logs_window = ctk.CTkToplevel(self.window)
+            self.logs_window.title("Debug Logs - AI Game Studio")
+            self.logs_window.geometry("700x400")
+
+            # Logs text area
+            self.logs_text = ctk.CTkTextbox(
+                self.logs_window,
+                font=ctk.CTkFont(family="Consolas", size=11),
+                wrap="word"
+            )
+            self.logs_text.pack(fill="both", expand=True, padx=10, pady=10)
+
+            # Redirect print statements to logs window
+            import sys
+            from io import StringIO
+
+            class LogRedirector:
+                def __init__(self, text_widget):
+                    self.text_widget = text_widget
+                    self.buffer = StringIO()
+
+                def write(self, text):
+                    if text.strip():
+                        self.text_widget.insert("end", text)
+                        self.text_widget.see("end")
+                    sys.__stdout__.write(text)  # Also print to console
+
+                def flush(self):
+                    pass
+
+            self.log_redirector = LogRedirector(self.logs_text)
+            sys.stdout = self.log_redirector
+
+            self.logs_visible = True
+            self.logs_button.configure(text="📋 Hide Logs")
+
+            # Show initial message
+            self.logs_text.insert("end", "🚀 AI Game Studio - Debug Logs\n")
+            self.logs_text.insert("end", "=" * 50 + "\n\n")
 
     def toggle_theme(self):
         """Toggle between dark and light mode."""
@@ -546,7 +617,7 @@ class AIGameStudioProfessional:
             border_color=COLORS["border"]
         )
         self.story_text.grid(row=row+1, column=0, pady=(0, 10), sticky="ew")
-        self.story_text.insert("1.0", "Write your game story here (2-3 lines is enough)...\n\nExample: Dr. Elena Reyes searches for her missing mentor in an ancient jungle temple. Armed with a pistol and flashlight, she must navigate 11 dangerous areas filled with puzzles and enemies. Dark twist: her mentor has been dead all along.")
+        self.story_text.insert("1.0", "Write your game story here (2-3 lines is enough)...\n\nExample: A detective investigates a locked room murder.")
         row += 2
 
         # Upload Document Button (new feature)
@@ -848,8 +919,20 @@ class AIGameStudioProfessional:
         """Enhance story with AI (placeholder for now)."""
         current_story = self.story_text.get("1.0", "end").strip()
 
-        if not current_story or "Write your game story here" in current_story:
-            messagebox.showwarning("No Story", "Please write at least 2-3 lines of story first!")
+        # Check if story is empty or still has placeholder text
+        if not current_story or "Write your game story here" in current_story or "Example:" in current_story:
+            messagebox.showwarning(
+                "No Story",
+                "Please write your own story first!\n\n1. Clear the example text\n2. Write 2-3 lines of your story\n3. Then click enhance"
+            )
+            return
+
+        # Check minimum length
+        if len(current_story) < 50:
+            messagebox.showwarning(
+                "Story Too Short",
+                "Please write at least 2-3 sentences (50+ characters) before enhancing."
+            )
             return
 
         # Save original
@@ -870,47 +953,58 @@ class AIGameStudioProfessional:
     def _enhance_story_thread(self, current_story, genre, enhancement_type):
         """Background thread for story enhancement."""
         try:
+            print(f"\n[START] AI enhancement: {enhancement_type}")
+            print(f"[INFO] Story length: {len(current_story)} characters")
+            print(f"[INFO] Genre: {genre}")
+
             from config.local_ai_client import LocalAIClient
-            ai_client = LocalAIClient(model="llama3.1:70b")
+            # Use faster 8B model for story enhancement (10x faster than 70B)
+            ai_client = LocalAIClient(model="llama3.1:8b")
 
             prompts = {
-                "expand": f"""You are a professional game writer. Expand this brief story into a complete, detailed narrative for a {genre} game.
+                "expand": f"""Expand this game story into 2-3 detailed paragraphs (max 300 words):
 
-Original: {current_story}
+{current_story}
 
-Expand into 3-4 paragraphs with: protagonist background, setting, conflict, story beats, twist potential.
-Output ONLY the expanded story, no explanations.""",
+Include: protagonist, setting, conflict, twist. Output only the story.""",
 
-                "characters": f"""You are a professional game writer. Enrich this story with deep, memorable characters.
+                "characters": f"""Add memorable characters to this story (max 250 words):
 
-Original: {current_story}
-Genre: {genre}
+{current_story}
 
-Add: detailed protagonist, compelling antagonist, supporting characters, relationships, character arcs.
-Output ONLY the enhanced story.""",
+Include: protagonist details, antagonist, supporting cast. Output only the story.""",
 
-                "twist": f"""You are a professional game writer. Add a surprising plot twist to this story.
+                "twist": f"""Add a plot twist to this story (max 250 words):
 
-Original: {current_story}
-Genre: {genre}
+{current_story}
 
-Add a major twist that recontextualizes everything. Build toward it naturally.
-Output ONLY the story with twist.""",
+Include a surprising twist that changes everything. Output only the story.""",
 
-                "polish": f"""You are a professional editor. Polish this game story to publishable quality.
+                "polish": f"""Polish this game story (max 250 words):
 
-Original: {current_story}
+{current_story}
 
-Improve: style, flow, emotional impact, clarity, tone for {genre}.
-Output ONLY the polished story."""
+Improve: style, flow, emotional impact. Output only the story."""
             }
 
             prompt = prompts.get(enhancement_type, prompts["expand"])
-            enhanced_story = ai_client.generate(prompt, temperature=0.7)
+            print(f"[GENERATING] Prompt: {len(prompt)} chars, Max tokens: 400")
 
+            # Generate with output limit for faster response
+            enhanced_story = ai_client.generate(
+                prompt,
+                temperature=0.7,
+                num_predict=400  # Limit output tokens for speed (~300 words)
+            )
+
+            print(f"[SUCCESS] AI generation complete! Output: {len(enhanced_story)} chars")
             self.window.after(0, self._update_enhanced_story, enhanced_story)
 
         except Exception as e:
+            error_msg = f"[ERROR] Enhancement failed: {str(e)}"
+            print(error_msg)
+            import traceback
+            traceback.print_exc()
             self.window.after(0, self._enhancement_error, str(e))
 
     def _update_enhanced_story(self, enhanced_story):
@@ -939,11 +1033,158 @@ Output ONLY the polished story."""
         messagebox.showerror("Enhancement Failed", f"Error: {error_message}")
 
     def start_generation(self):
-        """Start game generation (placeholder)."""
+        """Start game generation with all AI agents."""
+        # Validate inputs
+        title = self.title_entry.get().strip()
+        genre = self.genre_combo.get()
+        story = self.story_text.get("1.0", "end").strip()
+
+        if not title:
+            messagebox.showwarning("Missing Title", "Please enter a game title.")
+            return
+
+        if not story or "Write your game story here" in story or len(story) < 50:
+            messagebox.showwarning("Missing Story", "Please write or enhance your story first (at least 50 characters).")
+            return
+
+        # Confirm generation
+        result = messagebox.askyesno(
+            "Generate Game?",
+            f"Ready to generate: {title}\n\n"
+            f"Genre: {genre}\n"
+            f"Story: {len(story)} characters\n\n"
+            f"This will take 10-20 minutes.\n"
+            f"Continue?"
+        )
+
+        if not result:
+            return
+
+        # Start generation in background thread
+        thread = threading.Thread(
+            target=self._generate_game_thread,
+            args=(title, genre, story),
+            daemon=True
+        )
+        thread.start()
+
+        # Switch to progress view
+        self.show_generation_progress()
+
+    def _generate_game_thread(self, title, genre, story):
+        """Background thread for game generation."""
+        try:
+            print("\n" + "=" * 70)
+            print(f"[GAME GENERATION STARTED] {title}")
+            print("=" * 70)
+
+            # Update progress
+            self.window.after(0, self._update_progress, "Initializing AI agents...", 0.1)
+
+            # Import orchestrator
+            from orchestrator.main import GameOrchestrator
+            from config.game_definition import GameDefinition
+
+            # Create game definition
+            game_def = GameDefinition(
+                title=title,
+                genre=genre,
+                story=story,
+                art_style=self.art_style_combo.get() if hasattr(self, 'art_style_combo') else "Low Poly",
+                target_duration=15  # 15 minutes default
+            )
+
+            self.window.after(0, self._update_progress, "Generating story structure...", 0.2)
+
+            # Initialize orchestrator
+            orchestrator = GameOrchestrator(game_def, output_dir=self.save_location)
+
+            # Run generation
+            success = orchestrator.generate_game()
+
+            if success:
+                self.window.after(0, self._generation_complete, title)
+            else:
+                self.window.after(0, self._generation_error, "Game generation failed")
+
+        except Exception as e:
+            print(f"[ERROR] Game generation failed: {str(e)}")
+            import traceback
+            traceback.print_exc()
+            self.window.after(0, self._generation_error, str(e))
+
+    def show_generation_progress(self):
+        """Show generation progress screen."""
+        self.clear_main_frame()
+
+        # Progress container
+        progress_container = ctk.CTkFrame(self.main_frame, fg_color="transparent")
+        progress_container.pack(fill="both", expand=True, padx=50, pady=50)
+
+        # Title
+        title_label = ctk.CTkLabel(
+            progress_container,
+            text="Generating Your Game...",
+            font=ctk.CTkFont(size=28, weight="bold"),
+            text_color=COLORS["text_primary"]
+        )
+        title_label.pack(pady=(0, 30))
+
+        # Progress bar
+        self.progress_bar = ctk.CTkProgressBar(
+            progress_container,
+            width=600,
+            height=20,
+            corner_radius=10
+        )
+        self.progress_bar.pack(pady=20)
+        self.progress_bar.set(0)
+
+        # Status label
+        self.status_label = ctk.CTkLabel(
+            progress_container,
+            text="Starting...",
+            font=ctk.CTkFont(size=14),
+            text_color=COLORS["text_secondary"]
+        )
+        self.status_label.pack(pady=10)
+
+        # Log output
+        self.log_output = ctk.CTkTextbox(
+            progress_container,
+            width=800,
+            height=300,
+            font=ctk.CTkFont(family="Consolas", size=11)
+        )
+        self.log_output.pack(pady=20, fill="both", expand=True)
+
+    def _update_progress(self, message, progress):
+        """Update progress bar and message."""
+        self.status_label.configure(text=message)
+        self.progress_bar.set(progress)
+        self.log_output.insert("end", f"{message}\n")
+        self.log_output.see("end")
+
+    def _generation_complete(self, game_title):
+        """Handle successful generation."""
+        self.progress_bar.set(1.0)
+        self.status_label.configure(text="Generation Complete!")
+
         messagebox.showinfo(
-            "Coming Soon",
-            "Game generation will be implemented next!\n\n"
-            "This professional UI redesign is complete."
+            "Success!",
+            f"Game '{game_title}' generated successfully!\n\n"
+            f"Location: {self.save_location}\n\n"
+            f"You can now play your game!"
+        )
+
+        self.show_library()
+
+    def _generation_error(self, error_msg):
+        """Handle generation error."""
+        messagebox.showerror(
+            "Generation Failed",
+            f"An error occurred during generation:\n\n{error_msg}\n\n"
+            f"Check the logs for details."
         )
 
     # ========================================================================
