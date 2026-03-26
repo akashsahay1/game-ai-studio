@@ -91,28 +91,79 @@ class GameOrchestrator:
         return game_output_dir
 
     def run_story_agent(self, game_def: GameDefinition):
-        """Run Story Designer Agent (Week 3 implementation)."""
+        """Run Story Designer Agent."""
         logger.info("story_agent_start")
-        # TODO: Implement in Week 3
-        pass
+        from agents.story_designer import StoryDesignerAgent
+        agent = StoryDesignerAgent(model="llama3.1:8b")
+        story_data = agent.generate_story(game_def)
+        return story_data
 
     def run_art_agent(self, game_def: GameDefinition, story_data):
-        """Run 2D Artist Agent (Week 3 implementation)."""
+        """Run 2D Artist Agent."""
         logger.info("art_agent_start")
-        # TODO: Implement in Week 3
-        pass
+        try:
+            from agents.artist_2d import Artist2DAgent
+            agent = Artist2DAgent()
+            art_assets = agent.generate_assets(game_def, story_data)
+            return art_assets
+        except Exception as e:
+            logger.warning("art_agent_skipped", error=str(e))
+            return {}
 
     def run_code_agent(self, game_def: GameDefinition, story_data):
-        """Run Code Generator Agent (Week 4 implementation)."""
+        """Run Code Generator Agent."""
         logger.info("code_agent_start")
-        # TODO: Implement in Week 4
-        pass
+        from agents.code_generator import CodeGeneratorAgent
+        agent = CodeGeneratorAgent(model="llama3.1:8b")
+        game_code = agent.generate_code(story_data, game_def)
+        return game_code
 
-    def assemble_game(self, output_dir, story_data, art_assets, game_code):
-        """Assemble all generated parts into playable game (Week 5 implementation)."""
+    def assemble_game(self, output_dir, game_def, story_data, game_code, art_assets):
+        """Assemble all generated parts into playable game."""
         logger.info("game_assembly_start", output=str(output_dir))
-        # TODO: Implement in Week 5
-        pass
+        import json
+
+        # Save story data
+        story_file = output_dir / "story.json"
+        if hasattr(story_data, "model_dump"):
+            story_file.write_text(json.dumps(story_data.model_dump(), indent=2))
+        elif hasattr(story_data, "to_dict"):
+            story_file.write_text(json.dumps(story_data.to_dict(), indent=2))
+
+        # Save game code
+        if game_code:
+            if hasattr(game_code, "main_script"):
+                code_file = output_dir / "main.py"
+                code_file.write_text(game_code.main_script)
+            elif isinstance(game_code, dict) and "main_script" in game_code:
+                code_file = output_dir / "main.py"
+                code_file.write_text(game_code["main_script"])
+
+        # Create launch script
+        launch_script = output_dir / "play.bat"
+        launch_script.write_text(f"@echo off
+echo Launching {game_def.game_title}...
+python main.py
+pause")
+
+        # Create README
+        readme = output_dir / "README.md"
+        readme.write_text(
+            f"# {game_def.game_title}
+
+"
+            f"**Genre:** {game_def.genre}
+
+"
+            f"**Story:** {game_def.story_summary}
+
+"
+            f"## How to Play
+"
+            f"Run 'play.bat' or 'python main.py'
+"
+        )
+        logger.info("game_assembled", output=str(output_dir))
 
 
 def main():

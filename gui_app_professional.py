@@ -51,8 +51,15 @@ from agents.artist_2d import Artist2DAgent
 from agents.code_generator import CodeGeneratorAgent
 
 
-# Professional color scheme with glassmorphism
+# Professional color scheme
 COLORS = {
+    "sidebar_bg": "#1a1a1a",           # Sidebar bg (dark by default)
+    "sidebar_nav_active": "#000000",   # Active nav: always black bg
+    "sidebar_nav_active_text": "#ffffff",  # Active nav: always white text
+    "sidebar_nav_text": "#9ca3af",     # Inactive nav text (light grey on dark)
+    "sidebar_nav_hover": "#2d2d2d",    # Hover on dark sidebar
+    "sidebar_title": "#ffffff",        # Sidebar title text
+    "sidebar_meta": "#9ca3af",         # Sidebar subtitle/meta text
     "bg_dark": "#1a1a1a",
     "bg_medium": "#252525",
     "bg_light": "#2d2d2d",
@@ -64,10 +71,13 @@ COLORS = {
     "text_primary": "#ffffff",
     "text_secondary": "#9ca3af",
     "border": "#3f3f46",
-    # Glassmorphism black buttons
+    # Buttons
     "glass_btn": "#1f1f1f",
     "glass_btn_hover": "#2a2a2a",
     "glass_border": "#404040",
+    # Feature cards
+    "card_bg": "#2d2d2d",
+    "card_border": "#444444",
 }
 
 # Set appearance
@@ -90,12 +100,15 @@ class AIGameStudioProfessional:
         self.window.title("AI Game Studio - Professional Edition")
 
         # Professional window size (scales well on 4K)
-        self.window.geometry("1400x900")
-        self.window.minsize(1200, 800)
+        self.window.geometry("1400x960")
+        self.window.minsize(1200, 860)
 
         # Output directory
         self.output_dir = Path("generated_games")
         self.output_dir.mkdir(exist_ok=True)
+
+        # Track active nav for theme refresh
+        self.active_nav = "Home"
 
         # Progress tracking
         self.generation_queue = queue.Queue()
@@ -112,12 +125,12 @@ class AIGameStudioProfessional:
         self.window.grid_columnconfigure(1, weight=1)
         self.window.grid_rowconfigure(0, weight=1)
 
-        # Sidebar (Fixed width, professional styling)
+        # Sidebar (Fixed width, always white)
         self.sidebar = ctk.CTkFrame(
             self.window,
             width=220,
             corner_radius=0,
-            fg_color=COLORS["bg_dark"]
+            fg_color=COLORS["sidebar_bg"]
         )
         self.sidebar.grid(row=0, column=0, sticky="nsew")
         self.sidebar.grid_rowconfigure(7, weight=1)
@@ -127,21 +140,21 @@ class AIGameStudioProfessional:
         logo_frame = ctk.CTkFrame(self.sidebar, fg_color="transparent")
         logo_frame.grid(row=0, column=0, padx=20, pady=(25, 20), sticky="ew")
 
-        title_label = ctk.CTkLabel(
+        self.sidebar_title_label = ctk.CTkLabel(
             logo_frame,
             text="AI GAME STUDIO",
             font=ctk.CTkFont(size=16, weight="bold"),
-            text_color=COLORS["text_primary"]
+            text_color=COLORS["sidebar_title"]
         )
-        title_label.pack()
+        self.sidebar_title_label.pack()
 
-        version_label = ctk.CTkLabel(
+        self.sidebar_version_label = ctk.CTkLabel(
             logo_frame,
             text="v0.3.0 Professional",
             font=ctk.CTkFont(size=10),
-            text_color=COLORS["text_secondary"]
+            text_color=COLORS["sidebar_meta"]
         )
-        version_label.pack()
+        self.sidebar_version_label.pack()
 
         # Navigation buttons (professional styling)
         nav_buttons = [
@@ -161,8 +174,8 @@ class AIGameStudioProfessional:
                 height=36,
                 font=ctk.CTkFont(size=13),
                 fg_color="transparent",
-                text_color=COLORS["text_secondary"],
-                hover_color=COLORS["bg_light"],
+                text_color=COLORS["sidebar_nav_text"],
+                hover_color=COLORS["sidebar_nav_hover"],
                 anchor="w",
                 corner_radius=6
             )
@@ -176,13 +189,13 @@ class AIGameStudioProfessional:
         settings_frame = ctk.CTkFrame(self.sidebar, fg_color="transparent")
         settings_frame.grid(row=8, column=0, padx=12, pady=(10, 20), sticky="ew")
 
-        theme_label = ctk.CTkLabel(
+        self.sidebar_theme_label = ctk.CTkLabel(
             settings_frame,
             text="Theme:",
             font=ctk.CTkFont(size=11),
-            text_color=COLORS["text_secondary"]
+            text_color=COLORS["sidebar_meta"]
         )
-        theme_label.pack(side="left", padx=(8, 5))
+        self.sidebar_theme_label.pack(side="left", padx=(8, 5))
 
         self.theme_switch = ctk.CTkSwitch(
             settings_frame,
@@ -200,15 +213,15 @@ class AIGameStudioProfessional:
         # Debug logs toggle button
         self.logs_button = ctk.CTkButton(
             settings_frame,
-            text="📋 Show Logs",
+            text="Show Logs",
             command=self.toggle_logs,
-            width=100,
-            height=28,
+            width=90,
+            height=26,
             font=ctk.CTkFont(size=11),
-            fg_color=COLORS["glass_btn"],
-            hover_color=COLORS["glass_btn_hover"],
-            border_width=1,
-            border_color=COLORS["glass_border"],
+            fg_color="#000000",
+            hover_color="#333333",
+            text_color="#ffffff",
+            border_width=0,
             corner_radius=6
         )
         self.logs_button.pack(side="left", padx=10)
@@ -229,16 +242,19 @@ class AIGameStudioProfessional:
 
     def set_active_nav(self, active_name):
         """Highlight active navigation button."""
+        self.active_nav = active_name
         for name, btn in self.nav_button_widgets.items():
             if name == active_name:
                 btn.configure(
-                    fg_color=COLORS["bg_light"],
-                    text_color=COLORS["text_primary"]
+                    fg_color=COLORS["sidebar_nav_active"],
+                    text_color=COLORS["sidebar_nav_active_text"],
+                    hover_color=COLORS["sidebar_nav_active"]
                 )
             else:
                 btn.configure(
                     fg_color="transparent",
-                    text_color=COLORS["text_secondary"]
+                    text_color=COLORS["sidebar_nav_text"],
+                    hover_color=COLORS["sidebar_nav_hover"]
                 )
 
     def toggle_logs(self):
@@ -294,8 +310,68 @@ class AIGameStudioProfessional:
 
     def toggle_theme(self):
         """Toggle between dark and light mode."""
-        mode = self.theme_switch.get()
-        ctk.set_appearance_mode(mode)
+        mode = self.theme_switch.get()  # "dark" or "light"
+        ctk.set_appearance_mode(mode.capitalize())
+
+        # Update color palette
+        if mode == "light":
+            COLORS["bg_dark"] = "#ffffff"
+            COLORS["bg_medium"] = "#f5f5f5"
+            COLORS["bg_light"] = "#e0e0e0"
+            COLORS["text_primary"] = "#111111"
+            COLORS["text_secondary"] = "#555555"
+            COLORS["border"] = "#cccccc"
+            COLORS["glass_btn"] = "#e0e0e0"
+            COLORS["glass_btn_hover"] = "#d0d0d0"
+            COLORS["glass_border"] = "#bbbbbb"
+        else:
+            COLORS["bg_dark"] = "#1a1a1a"
+            COLORS["bg_medium"] = "#252525"
+            COLORS["bg_light"] = "#2d2d2d"
+            COLORS["text_primary"] = "#ffffff"
+            COLORS["text_secondary"] = "#9ca3af"
+            COLORS["border"] = "#3f3f46"
+            COLORS["glass_btn"] = "#1f1f1f"
+            COLORS["glass_btn_hover"] = "#2a2a2a"
+            COLORS["glass_border"] = "#404040"
+
+        # Update sidebar colors with theme
+        if mode == "light":
+            COLORS["sidebar_bg"] = "#ffffff"
+            COLORS["sidebar_nav_text"] = "#333333"
+            COLORS["sidebar_nav_hover"] = "#f0f0f0"
+            COLORS["sidebar_title"] = "#111111"
+            COLORS["sidebar_meta"] = "#777777"
+            COLORS["card_bg"] = "#f0f0f0"
+            COLORS["card_border"] = "#cccccc"
+        else:
+            COLORS["sidebar_bg"] = "#1a1a1a"
+            COLORS["sidebar_nav_text"] = "#9ca3af"
+            COLORS["sidebar_nav_hover"] = "#2d2d2d"
+            COLORS["sidebar_title"] = "#ffffff"
+            COLORS["sidebar_meta"] = "#9ca3af"
+            COLORS["card_bg"] = "#2d2d2d"
+            COLORS["card_border"] = "#444444"
+
+        # Reconfigure sidebar and main frame
+        self.sidebar.configure(fg_color=COLORS["sidebar_bg"])
+        self.main_frame.configure(fg_color=COLORS["bg_medium"])
+
+        # Reconfigure sidebar labels
+        self.sidebar_title_label.configure(text_color=COLORS["sidebar_title"])
+        self.sidebar_version_label.configure(text_color=COLORS["sidebar_meta"])
+        self.sidebar_theme_label.configure(text_color=COLORS["sidebar_meta"])
+
+        # Reconfigure nav buttons (active stays black always)
+        self.set_active_nav(self.active_nav)
+
+        # Update switch label
+        self.theme_switch.configure(text="Dark" if mode == "dark" else "Light")
+
+        # Refresh active screen content
+        active_method = f"show_{self.active_nav.lower().replace(' ', '_')}"
+        getattr(self, active_method, self.show_home)()
+
 
     def clear_main_frame(self):
         """Clear the main content area."""
@@ -311,17 +387,15 @@ class AIGameStudioProfessional:
         self.clear_main_frame()
         self.set_active_nav("Home")
 
-        # Calculate padding for centering (responsive)
-        window_width = self.window.winfo_width()
-        max_content_width = 1200
-        side_padding = max(40, (window_width - max_content_width) // 2) if window_width > max_content_width else 40
-
-        # Scrollable content with dynamic padding to center
+        # Scrollable frame with hidden scrollbar (appears only when actively scrolling)
         content = ctk.CTkScrollableFrame(
             self.main_frame,
-            fg_color="transparent"
+            fg_color="transparent",
+            scrollbar_fg_color=COLORS["bg_medium"],
+            scrollbar_button_color=COLORS["bg_medium"],
+            scrollbar_button_hover_color=COLORS["bg_light"]
         )
-        content.grid(row=0, column=0, sticky="nsew", padx=side_padding, pady=30)
+        content.grid(row=0, column=0, sticky="nsew", padx=40, pady=20)
 
         # Inner content (all widgets go here)
         inner_content = ctk.CTkFrame(content, fg_color="transparent")
@@ -362,72 +436,86 @@ class AIGameStudioProfessional:
             ("⚡ AI Enhancement", "Expand 2-3 line ideas into professional stories", "feature_ai.jpg"),
         ]
 
-        # Create 2x2 grid manually
-        row1_frame = ctk.CTkFrame(inner_content, fg_color="transparent")
-        row1_frame.pack(fill="x", pady=(0, 15))
-
-        row2_frame = ctk.CTkFrame(inner_content, fg_color="transparent")
-        row2_frame.pack(fill="x", pady=(0, 15))
+        # 2x2 grid using grid manager with equal columns
+        cards_frame = ctk.CTkFrame(inner_content, fg_color="transparent")
+        cards_frame.pack(fill="both", expand=True, pady=(0, 15))
+        cards_frame.grid_columnconfigure(0, weight=1, uniform="card_col")
+        cards_frame.grid_columnconfigure(1, weight=1, uniform="card_col")
+        cards_frame.grid_rowconfigure(0, weight=1, uniform="card_row")
+        cards_frame.grid_rowconfigure(1, weight=1, uniform="card_row")
 
         for idx, (title, desc, img_file) in enumerate(features_data):
-            parent_row = row1_frame if idx < 2 else row2_frame
+            row = idx // 2
+            col = idx % 2
 
-            feature_card = ctk.CTkFrame(parent_row, fg_color=COLORS["bg_dark"], corner_radius=12)
-            feature_card.pack(side="left", fill="both", expand=True, padx=8)
+            feature_card = ctk.CTkFrame(
+                cards_frame,
+                fg_color=COLORS["card_bg"],
+                corner_radius=12,
+                border_width=1,
+                border_color=COLORS["card_border"]
+            )
+            feature_card.grid(row=row, column=col, sticky="nsew", padx=8, pady=8)
 
-            # Load and display image (cover fit - fills space, crops if needed)
+            # Dynamic canvas - fills card width, height proportional
+            img_canvas = tk.Canvas(
+                feature_card,
+                highlightthickness=0,
+                bg=COLORS["card_bg"],
+                height=180
+            )
+            img_canvas.pack(fill="x", padx=0, pady=0)
+
             img_path = Path("assets/images") / img_file
+            pil_img = None
             if PIL_AVAILABLE and img_path.exists():
                 try:
-                    # Load image
-                    img = Image.open(img_path)
-
-                    # Target dimensions
-                    target_width = 550
-                    target_height = 180
-
-                    # Calculate dimensions to FILL the space (crop if needed)
-                    img_ratio = img.width / img.height
-                    target_ratio = target_width / target_height
-
-                    if img_ratio > target_ratio:
-                        # Image is wider - scale to height, crop width
-                        new_height = target_height
-                        new_width = int(target_height * img_ratio)
-                    else:
-                        # Image is taller - scale to width, crop height
-                        new_width = target_width
-                        new_height = int(target_width / img_ratio)
-
-                    # Resize to fill
-                    img = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
-
-                    # Crop to target size (center crop)
-                    left = (new_width - target_width) // 2
-                    top = (new_height - target_height) // 2
-                    right = left + target_width
-                    bottom = top + target_height
-                    img = img.crop((left, top, right, bottom))
-
-                    # Use CTkImage for better 4K/HighDPI scaling
-                    ctk_image = ctk.CTkImage(
-                        light_image=img,
-                        dark_image=img,
-                        size=(target_width, target_height)
-                    )
-
-                    # Create label with image
-                    img_label = ctk.CTkLabel(feature_card, image=ctk_image, text="")
-                    img_label.pack(fill="x", padx=10, pady=10)
+                    pil_img = Image.open(img_path).convert("RGB")
                 except Exception as e:
                     print(f"Error loading image {img_file}: {e}")
-                    # Fallback to colored box
-                    visual_header = ctk.CTkFrame(feature_card, fg_color="#2d2d2d", corner_radius=10, height=180)
-                    visual_header.pack(fill="x", padx=10, pady=10)
-            else:
-                # Fallback colored box
-                visual_header = ctk.CTkFrame(feature_card, fg_color="#2d2d2d", corner_radius=10, height=180)
-                visual_header.pack(fill="x", padx=10, pady=10)
+
+            def make_resize_handler(canvas, source_img, border_col):
+                from PIL import ImageDraw
+                def on_resize(event):
+                    w = event.width
+                    if w < 10:
+                        return
+                    h = int(w * 0.52)
+                    canvas.configure(height=h)
+                    if source_img:
+                        ir = source_img.width / source_img.height
+                        tr = w / h
+                        if ir > tr:
+                            nh = h
+                            nw = int(h * ir)
+                        else:
+                            nw = w
+                            nh = int(w / ir)
+                        resized = source_img.resize((nw, nh), Image.Resampling.LANCZOS)
+                        lx = (nw - w) // 2
+                        ty = (nh - h) // 2
+                        cropped = resized.crop((lx, ty, lx + w, ty + h))
+                        # Draw border on top/left/right with rounded top corners
+                        draw = ImageDraw.Draw(cropped)
+                        r = 12  # match card corner_radius
+                        bc = tuple(int(border_col.lstrip("#")[i:i+2], 16) for i in (0, 2, 4))
+                        # Top-left arc
+                        draw.arc([(0, 0), (r*2, r*2)], start=180, end=270, fill=bc, width=1)
+                        # Top-right arc
+                        draw.arc([(w-r*2-1, 0), (w-1, r*2)], start=270, end=360, fill=bc, width=1)
+                        # Top line between arcs
+                        draw.line([(r, 0), (w-r, 0)], fill=bc, width=1)
+                        # Left line (below arc to bottom)
+                        draw.line([(0, r), (0, h)], fill=bc, width=1)
+                        # Right line
+                        draw.line([(w-1, r), (w-1, h)], fill=bc, width=1)
+                        tk_img = ImageTk.PhotoImage(cropped)
+                        canvas._tk_img = tk_img
+                        canvas.delete("all")
+                        canvas.create_image(0, 0, anchor="nw", image=tk_img)
+                return on_resize
+
+            img_canvas.bind("<Configure>", make_resize_handler(img_canvas, pil_img, COLORS["card_border"]))
 
             feature_title = ctk.CTkLabel(
                 feature_card,
@@ -436,7 +524,7 @@ class AIGameStudioProfessional:
                 text_color=COLORS["text_primary"],
                 anchor="w"
             )
-            feature_title.pack(padx=20, pady=(15, 8), anchor="w", fill="x")
+            feature_title.pack(padx=20, pady=(8, 4), anchor="w", fill="x")
 
             feature_desc = ctk.CTkLabel(
                 feature_card,
@@ -447,20 +535,21 @@ class AIGameStudioProfessional:
                 wraplength=500,
                 justify="left"
             )
-            feature_desc.pack(padx=20, pady=(0, 20), anchor="w", fill="x")
+            feature_desc.pack(padx=20, pady=(0, 16), anchor="w", fill="x")
 
-        # CTA button (glassmorphism black, compact)
+        # CTA button - always dark with white text and white border
         cta_button = ctk.CTkButton(
             inner_content,
-            text="🎮 Create Game",
+            text="Create Game",
             command=self.show_new_game,
             height=48,
             width=200,
             font=ctk.CTkFont(size=14, weight="bold"),
-            fg_color=COLORS["glass_btn"],
-            hover_color=COLORS["glass_btn_hover"],
+            fg_color="#111111",
+            hover_color="#333333",
+            text_color="#ffffff",
             border_width=1,
-            border_color=COLORS["glass_border"],
+            border_color="#ffffff",
             corner_radius=10
         )
         cta_button.pack(pady=30)
@@ -606,7 +695,30 @@ class AIGameStudioProfessional:
         row += 1
 
         # Story Summary with AI Enhancement
-        self.create_form_label(form_content, row, "Story Summary", required=True)
+        story_header_frame = ctk.CTkFrame(form_content, fg_color="transparent")
+        story_header_frame.grid(row=row, column=0, pady=(0, 8), sticky="ew")
+        story_header_frame.grid_columnconfigure(0, weight=1)
+
+        story_label = ctk.CTkLabel(
+            story_header_frame,
+            text="Story Summary *",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            text_color=COLORS["text_primary"],
+            anchor="w"
+        )
+        story_label.grid(row=0, column=0, sticky="w")
+
+        self.story_spinner = ctk.CTkLabel(
+            story_header_frame,
+            text="",
+            font=ctk.CTkFont(size=12),
+            text_color=COLORS["text_secondary"]
+        )
+        self.story_spinner.grid(row=0, column=1, sticky="e", padx=(0, 5))
+        self._spinner_running = False
+        self._spinner_chars = ["|", "/", "-", "\\"]
+        self._spinner_idx = 0
+
 
         self.story_text = ctk.CTkTextbox(
             form_content,
@@ -676,31 +788,6 @@ class AIGameStudioProfessional:
         hint_label.grid(row=1, column=0, columnspan=4, pady=(8, 0))
         row += 1
 
-        # Gameplay Elements
-        self.create_form_label(form_content, row, "Gameplay Elements")
-        self.gameplay_text = ctk.CTkTextbox(
-            form_content,
-            height=100,
-            font=ctk.CTkFont(size=13),
-            corner_radius=6,
-            border_width=1,
-            border_color=COLORS["border"]
-        )
-        self.gameplay_text.grid(row=row+1, column=0, pady=(0, 20), sticky="ew")
-        self.gameplay_text.insert("1.0", "- Movement: WASD + mouse look, flashlight\n- Weapons: Pistol, shotgun\n- Puzzles: Light reflection, levers\n- Enemies: Temple guards\n- Exploration: 11 connected areas")
-        row += 2
-
-        # Art Style (full width)
-        self.create_form_label(form_content, row, "Art Style")
-        self.art_entry = ctk.CTkEntry(
-            form_content,
-            placeholder_text="e.g., Dark atmospheric, realistic",
-            height=38,
-            font=ctk.CTkFont(size=13),
-            corner_radius=6
-        )
-        self.art_entry.grid(row=row+1, column=0, pady=(0, 20), sticky="ew")
-        row += 2
 
         # Save Location
         self.create_form_label(form_content, row, "Save Location")
@@ -915,6 +1002,32 @@ class AIGameStudioProfessional:
     # AI STORY ENHANCEMENT
     # ========================================================================
 
+    def _start_spinner(self):
+        """Start processing spinner next to Story Summary label."""
+        self._spinner_running = True
+        self._spinner_idx = 0
+        self._animate_spinner()
+
+    def _stop_spinner(self):
+        """Stop the processing spinner."""
+        self._spinner_running = False
+        try:
+            self.story_spinner.configure(text="")
+        except:
+            pass
+
+    def _animate_spinner(self):
+        """Animate the spinner label."""
+        if not self._spinner_running:
+            return
+        chars = ["|   Processing", "/   Processing", "-   Processing", "*   Processing"]
+        try:
+            self.story_spinner.configure(text=chars[self._spinner_idx % 4])
+            self._spinner_idx += 1
+            self.window.after(200, self._animate_spinner)
+        except:
+            pass
+
     def enhance_story(self, enhancement_type):
         """Enhance story with AI (placeholder for now)."""
         current_story = self.story_text.get("1.0", "end").strip()
@@ -938,9 +1051,10 @@ class AIGameStudioProfessional:
         # Save original
         self.original_story = current_story
 
-        # Show loading
-        self.story_text.delete("1.0", "end")
-        self.story_text.insert("1.0", "✨ AI is enhancing your story...\n\nThis takes 30-60 seconds...")
+        # Show spinner instead of clearing text
+        self.story_text.configure(state="disabled")
+        self._start_spinner()
+
 
         # Run enhancement in thread
         thread = threading.Thread(
@@ -1009,27 +1123,30 @@ Improve: style, flow, emotional impact. Output only the story."""
 
     def _update_enhanced_story(self, enhanced_story):
         """Update UI with enhanced story."""
+        self._stop_spinner()
+        self.story_text.configure(state="normal")
         self.story_text.delete("1.0", "end")
         self.story_text.insert("1.0", enhanced_story)
 
         result = messagebox.askyesno(
             "Story Enhanced!",
-            "AI has enhanced your story!\n\nKeep this version?",
+            "AI has enhanced your story! Keep this version?",
             icon="question"
         )
 
-        if not result and hasattr(self, 'original_story'):
+        if not result and hasattr(self, "original_story"):
             self.story_text.delete("1.0", "end")
             self.story_text.insert("1.0", self.original_story)
 
     def _enhancement_error(self, error_message):
         """Handle enhancement error."""
+        self._stop_spinner()
+        self.story_text.configure(state="normal")
         self.story_text.delete("1.0", "end")
-        if hasattr(self, 'original_story'):
+        if hasattr(self, "original_story"):
             self.story_text.insert("1.0", self.original_story)
         else:
             self.story_text.insert("1.0", "Write your game story here...")
-
         messagebox.showerror("Enhancement Failed", f"Error: {error_message}")
 
     def start_generation(self):
@@ -1085,22 +1202,42 @@ Improve: style, flow, emotional impact. Output only the story."""
             from orchestrator.main import GameOrchestrator
             from config.game_definition import GameDefinition
 
-            # Create game definition
+            # Create game definition with correct field names
             game_def = GameDefinition(
-                title=title,
+                game_title=title,
                 genre=genre,
-                story=story,
-                art_style=self.art_style_combo.get() if hasattr(self, 'art_style_combo') else "Low Poly",
-                target_duration=15  # 15 minutes default
+                story_summary=story,
+                gameplay_elements=[
+                    {"movement": {"walk": True, "run": True, "jump": True}},
+                    {"combat": {"weapon": "pistol", "melee": True}},
+                    {"exploration": {"interactive_objects": True, "secrets": True}},
+                ],
+                art_style="low-poly 3D",
+                audio_mood="mysterious",
+                target_duration="15-20 minutes",
+                difficulty="medium"
             )
 
-            self.window.after(0, self._update_progress, "Generating story structure...", 0.2)
+            self.window.after(0, self._update_progress, "Saving game definition...", 0.2)
+
+            # Save game definition to YAML
+            import tempfile, os
+            save_dir = Path(str(self.save_location))
+            save_dir.mkdir(parents=True, exist_ok=True)
+            yaml_path = str(save_dir / f"{title.replace(chr(32), '_')}_definition.yaml")
+            game_def.to_yaml(yaml_path)
+            print(f"[INFO] Game definition saved to: {yaml_path}")
+
+            self.window.after(0, self._update_progress, "Initializing orchestrator...", 0.3)
 
             # Initialize orchestrator
-            orchestrator = GameOrchestrator(game_def, output_dir=self.save_location)
+            orchestrator = GameOrchestrator(output_dir=str(self.save_location))
+
+            self.window.after(0, self._update_progress, "Running AI agents...", 0.4)
 
             # Run generation
-            success = orchestrator.generate_game()
+            result = orchestrator.generate_game(yaml_path)
+            success = result is not None
 
             if success:
                 self.window.after(0, self._generation_complete, title)
