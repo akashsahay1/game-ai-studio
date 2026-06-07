@@ -59,123 +59,49 @@ class StoryDesignerAgent:
         # Call LLM
         response = self.ai_client.generate(
             prompt=prompt,
-            system="You are an expert game narrative designer and writer. You create engaging, emotionally resonant stories for video games. You always output valid JSON.",
-            max_tokens=4000,
-            temperature=0.8,  # Slightly higher for creativity
+            system="You are a game narrative designer. Output only valid JSON, no markdown, no extra text.",
+            num_predict=1500,
+            temperature=0.7,
         )
 
-        # Parse JSON response
+        # Parse JSON response with fallback
         try:
             story_json = self._extract_json(response)
             story_data = StoryData(**story_json)
-            logger.info(
-                "story_generation_complete",
-                characters=len(story_data.characters),
-                beats=len(story_data.story_beats),
-            )
+            logger.info("story_generation_complete", characters=len(story_data.characters))
             return story_data
-
         except Exception as e:
-            logger.error("story_parsing_failed", error=str(e), response_preview=response[:200])
-            raise ValueError(f"Failed to parse story response: {e}")
+            logger.warning("story_parsing_failed_using_fallback", error=str(e))
+            print(f"[WARN] Story JSON parse failed ({e}), using fallback story")
+            return self._create_fallback_story(game_def)
 
     def _build_story_prompt(self, game_def: GameDefinition) -> str:
-        """Build detailed prompt for story generation."""
+        """Build prompt for story generation with a compact JSON schema."""
+        prompt = f"""Create a game story for "{game_def.game_title}" ({game_def.genre}).
 
-        # Determine story complexity based on duration
-        if "10" in game_def.target_duration or "15" in game_def.target_duration:
-            complexity = "simple and focused"
-            beat_count = "3-5"
-        elif "30" in game_def.target_duration:
-            complexity = "moderately detailed"
-            beat_count = "5-8"
-        else:
-            complexity = "detailed and layered"
-            beat_count = "8-12"
+Story concept: {game_def.story_summary[:500]}
 
-        prompt = f"""Create a complete game story for: "{game_def.game_title}"
-
-**Game Requirements:**
-- Genre: {game_def.genre}
-- Art Style: {game_def.art_style}
-- Target Duration: {game_def.target_duration}
-- Difficulty: {game_def.difficulty}
-- Audio Mood: {game_def.audio_mood}
-
-**User's Story Concept:**
-{game_def.story_summary}
-
-**Gameplay Elements:**
-{self._format_gameplay_elements(game_def.gameplay_elements)}
-
-**Your Task:**
-Design a {complexity} game narrative that matches the user's vision. The story should:
-
-1. **Match the Genre:** Fit the conventions of {game_def.genre}
-2. **Match the Mood:** Align with the "{game_def.audio_mood}" tone
-3. **Support Gameplay:** Story beats should occur at natural gameplay moments
-4. **Be Engaging:** Create emotional investment in {game_def.target_duration} of gameplay
-5. **Have Clear Arc:** Setup → Rising Action → Climax → Resolution
-
-**Special Considerations:**
-- This is a {game_def.difficulty} difficulty game, so the story should match (not too dark for easy, appropriately intense for hard)
-- Target {beat_count} story beats across the gameplay duration
-- If the user mentioned specific story elements (twist, mystery, etc.), incorporate them
-- Keep character count appropriate for scope (1-3 for short games, more for longer)
-
-**Output Format:**
-Respond with ONLY a valid JSON object matching this structure (no markdown, no extra text):
-
+Output ONLY this JSON (no markdown, no explanation):
 {{
   "title": "{game_def.game_title}",
   "genre": "{game_def.genre}",
-  "theme": "the central theme/message",
-  "setup": "opening situation",
-  "inciting_incident": "event that starts the main story",
-  "rising_action": "building tension and challenges",
-  "climax": "peak moment of the story",
-  "resolution": "how it concludes",
-  "twist": "plot twist if applicable, or null",
+  "theme": "central theme in one sentence",
+  "setup": "opening situation in 1-2 sentences",
+  "inciting_incident": "event that starts the story",
+  "rising_action": "building tension",
+  "climax": "peak moment",
+  "resolution": "how it ends",
+  "twist": null,
   "characters": [
-    {{
-      "name": "Character Name",
-      "role": "protagonist/antagonist/mentor/etc",
-      "description": "appearance and personality",
-      "motivation": "what drives them",
-      "arc": "character development (optional)"
-    }}
+    {{"name": "Hero Name", "role": "protagonist", "description": "brief description", "motivation": "what drives them"}}
   ],
   "story_beats": [
-    {{
-      "location": "Level/Area name",
-      "event": "what happens",
-      "emotional_tone": "mood",
-      "gameplay_context": "related gameplay"
-    }}
+    {{"location": "Area 1", "event": "what happens", "emotional_tone": "mood"}},
+    {{"location": "Area 2", "event": "what happens", "emotional_tone": "mood"}},
+    {{"location": "Final Area", "event": "what happens", "emotional_tone": "mood"}}
   ],
-  "dialogue_moments": [
-    {{
-      "location": "where",
-      "speaker": "who",
-      "text": "the dialogue",
-      "context": "stage direction"
-    }}
-  ],
-  "cinematics": [
-    {{
-      "name": "Cinematic name",
-      "timing": "start/mid/end",
-      "duration": "30 seconds/1 minute/etc",
-      "description": "what happens",
-      "shots": ["shot 1", "shot 2", "shot 3"]
-    }}
-  ],
-  "target_duration": "{game_def.target_duration}",
-  "estimated_word_count": 100
-}}
-
-Generate the story now:"""
-
+  "target_duration": "{game_def.target_duration}"
+}}"""
         return prompt
 
     def _format_gameplay_elements(self, elements: list) -> str:
@@ -192,20 +118,62 @@ Generate the story now:"""
         return "\n".join(lines) if lines else "No specific gameplay elements"
 
     def _extract_json(self, response: str) -> dict:
-        """Extract JSON from LLM response, handling markdown code blocks."""
-        # Remove markdown code blocks if present
+        """Extract JSON from LLM response, handling markdown and extra text."""
         response = response.strip()
-        if response.startswith("```json"):
-            response = response[7:]  # Remove ```json
-        if response.startswith("```"):
-            response = response[3:]  # Remove ```
+
+        # Strip markdown code fences
+        for fence in ("```json", "```"):
+            if response.startswith(fence):
+                response = response[len(fence):]
         if response.endswith("```"):
-            response = response[:-3]  # Remove closing ```
-
+            response = response[:-3]
         response = response.strip()
 
-        # Parse JSON
-        return json.loads(response)
+        # Try direct parse first
+        try:
+            return json.loads(response)
+        except json.JSONDecodeError:
+            pass
+
+        # Find the first { and last } and try to parse that block
+        start = response.find("{")
+        end = response.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            try:
+                return json.loads(response[start:end + 1])
+            except json.JSONDecodeError:
+                pass
+
+        raise ValueError("No valid JSON found in response")
+
+    def _create_fallback_story(self, game_def: GameDefinition) -> "StoryData":
+        """Create a minimal valid story from the game definition when AI parsing fails."""
+        from agents.story_models import Character, StoryBeat
+        return StoryData(
+            title=game_def.game_title,
+            genre=game_def.genre,
+            theme="A journey of discovery and survival",
+            setup=game_def.story_summary[:200] if game_def.story_summary else "The adventure begins.",
+            inciting_incident="A mysterious event sets the hero on their path.",
+            rising_action="Challenges grow as the hero pushes deeper into the unknown.",
+            climax="A final confrontation that tests everything the hero has learned.",
+            resolution="The hero emerges victorious, forever changed by the journey.",
+            twist=None,
+            characters=[
+                Character(
+                    name="The Hero",
+                    role="protagonist",
+                    description="A determined individual with the skills to survive",
+                    motivation="Uncover the truth and complete the mission",
+                )
+            ],
+            story_beats=[
+                StoryBeat(location="Starting Area", event="The adventure begins", emotional_tone="curious"),
+                StoryBeat(location="Mid Zone", event="Obstacles intensify", emotional_tone="tense"),
+                StoryBeat(location="Final Area", event="The climax unfolds", emotional_tone="triumphant"),
+            ],
+            target_duration=game_def.target_duration,
+        )
 
 
 # CLI for testing

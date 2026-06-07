@@ -62,15 +62,8 @@ class CodeGeneratorAgent:
         logger.info("code_generation_start", game=game_def.game_title)
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        if game_def.is_2d_game():
-            code = self._generate_2d_platformer_code(game_def, story_data)
-        elif game_def.is_3d_game():
-            # TODO: Phase 3 - 3D game code generation
-            logger.error("3d_code_generation_not_implemented")
-            raise NotImplementedError("3D game code generation coming in Phase 3")
-        else:
-            logger.error("unknown_game_type", genre=game_def.genre)
-            raise ValueError(f"Unsupported genre: {game_def.genre}")
+        # Generate 2D pygame game for all genres (3D engine support in future phase)
+        code = self._generate_2d_platformer_code(game_def, story_data)
 
         # Save code
         main_file = output_dir / "main.py"
@@ -151,7 +144,7 @@ Design the level now:"""
         response = self.ai_client.generate(
             prompt=prompt,
             system="You are a professional game level designer. Output only valid JSON.",
-            max_tokens=2000,
+            num_predict=1000,
             temperature=0.7,
         )
 
