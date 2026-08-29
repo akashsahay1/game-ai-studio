@@ -37,7 +37,11 @@
       "Bash(ollama ps:*)",
       "Bash(ollama show:*)",
       "Bash(set)",
-      "Bash(xargs kill:*)"
+      "Bash(xargs kill:*)",
+      "Bash(cd *)",
+      "Bash(cp config/local_ai_client.py forge/ai/local_client.py)",
+      "Bash(cp config/ai_client.py forge/ai/anthropic_client.py)",
+      "Bash(rm -rf config)"
     ]
   }
 }

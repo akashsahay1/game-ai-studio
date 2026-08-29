@@ -1,51 +1,20 @@
-# AI Game Studio Requirements - 100% FREE VERSION
-# No API keys required! Uses local AI models via Ollama
+# Level Forge — dependencies
+#
+# The core (forge.schema + the Unreal bridge) needs NOTHING beyond the Python
+# standard library. Everything below is optional, per feature.
 
-# ============================================================================
-# CORE DEPENDENCIES (Required)
-# ============================================================================
-
-# Local AI (replaces paid APIs)
+# --- AI brain (optional; pick whichever you use) ---
+# Free, local, offline text generation:
 ollama>=0.4.4
+# Claude via the Anthropic API (needs ANTHROPIC_API_KEY):
+anthropic>=0.39.0
 
-# Hardware detection (auto-selects best AI models for your system)
-psutil>=6.1.1
-
-# Configuration and data models
-pydantic>=2.10.4
-pyyaml>=6.0.2
+# Structured logging used by the AI clients:
+structlog>=24.4.0
 python-dotenv>=1.0.1
 
-# Async and networking
-aiohttp>=3.11.11
+# --- The Creator UI (added in a later phase) ---
+# customtkinter>=5.2.2
 
-# Logging
-structlog>=24.4.0
-
-# Image generation (2D sprites)
-pillow>=11.0.0
-
-# Game engine
-pygame>=2.5.0
-
-# GUI (Windows desktop application)
-customtkinter>=5.2.2
-pillow>=11.0.0  # Already included, used by both GUI and sprites
-
-# Document parsing (for story upload feature)
-python-docx>=1.1.2  # For .docx files
-PyPDF2>=3.0.1  # For PDF files
-pypandoc>=1.13  # For .doc files (legacy Word)
-
-# ============================================================================
-# OPTIONAL DEPENDENCIES
-# ============================================================================
-
-# Optional: Only if you want to use paid APIs instead of free local models (NOT RECOMMENDED)
-# anthropic>=0.39.0
-
-# Development tools (optional)
-# pytest>=8.3.4
-# pytest-asyncio>=0.24.0
-# black>=24.10.0
-# ruff>=0.8.4
+# Note: the Unreal bridge (unreal/build_level.py) runs inside UE5's own bundled
+# Python and imports only `unreal` + the stdlib — do NOT pip-install anything for it.

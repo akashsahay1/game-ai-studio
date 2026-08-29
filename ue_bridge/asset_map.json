@@ -1,0 +1,19 @@
+{
+  "_comment": "Friendly key -> Unreal asset path. THIS is the registry the bridge reads. Every value below points at an Engine primitive so a level builds with ZERO Fab setup (greybox mode). When you import free Fab/Megascans packs, repoint these to their StaticMesh paths, e.g. /Game/Megascans/temple_pillar_01/S_temple_pillar_01. Keys are what the Creator uses; paths are where the mesh actually lives.",
+  "meshes": {
+    "floor":   { "path": "/Engine/BasicShapes/Plane", "default_scale": [40, 40, 1] },
+    "wall":    { "path": "/Engine/BasicShapes/Cube",  "default_scale": [8, 0.5, 4] },
+    "pillar":  { "path": "/Engine/BasicShapes/Cylinder", "default_scale": [1.5, 1.5, 6] },
+    "block":   { "path": "/Engine/BasicShapes/Cube",  "default_scale": [1, 1, 1] },
+    "crate":   { "path": "/Engine/BasicShapes/Cube",  "default_scale": [1, 1, 1] },
+    "altar":   { "path": "/Engine/BasicShapes/Cube",  "default_scale": [3, 3, 1.5] },
+    "torch":   { "path": "/Engine/BasicShapes/Cone",  "default_scale": [0.3, 0.3, 1] },
+    "sphere":  { "path": "/Engine/BasicShapes/Sphere", "default_scale": [1, 1, 1] }
+  },
+  "music": {
+    "_comment": "Optional SoundBase/MetaSound assets keyed by friendly name. Empty until you import audio; the bridge skips music it cannot resolve.",
+    "temple_ambient": null,
+    "wind_low": null
+  },
+  "fallback_mesh": "/Engine/BasicShapes/Cube"
+}
