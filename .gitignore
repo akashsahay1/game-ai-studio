@@ -35,10 +35,12 @@ env/
 
 # Environment Variables
 .env
-config/api_keys.yaml
 
-# Generated Games
-generated_games/
+# Unreal Engine (never commit engine-generated project cruft)
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
 *.exe
 *.pck
 

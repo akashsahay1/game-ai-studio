@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "The Lost Temple",
+  "theme": "ancient_temple",
+  "description": "A greybox proof-of-pipeline: a pillared hall leading to a raised altar, lit by torches. No floor mesh is placed - objects are base-aligned to sit ON the existing ground (the map's landscape, or a downloaded Fab environment). Swap the asset_map keys for real Fab/Megascans meshes to make it photoreal.",
+  "player_start": [-1400, 0, 90],
+  "placements": [
+    { "asset": "pillar", "location": [-600, -450, 0], "name": "pillar_L1" },
+    { "asset": "pillar", "location": [0, -450, 0], "name": "pillar_L2" },
+    { "asset": "pillar", "location": [600, -450, 0], "name": "pillar_L3" },
+    { "asset": "pillar", "location": [1200, -450, 0], "name": "pillar_L4" },
+
+    { "asset": "pillar", "location": [-600, 450, 0], "name": "pillar_R1" },
+    { "asset": "pillar", "location": [0, 450, 0], "name": "pillar_R2" },
+    { "asset": "pillar", "location": [600, 450, 0], "name": "pillar_R3" },
+    { "asset": "pillar", "location": [1200, 450, 0], "name": "pillar_R4" },
+
+    { "asset": "altar", "location": [1800, 0, 0], "name": "altar" },
+    { "asset": "wall", "location": [2050, 0, 0], "rotation": [0, 90, 0], "scale": [1.4, 1, 1], "name": "back_wall" },
+
+    { "asset": "torch", "location": [-600, -420, 0], "name": "torch_L1" },
+    { "asset": "torch", "location": [600, -420, 0], "name": "torch_L3" },
+    { "asset": "torch", "location": [-600, 420, 0], "name": "torch_R1" },
+    { "asset": "torch", "location": [600, 420, 0], "name": "torch_R3" }
+  ],
+  "lights": [
+    { "type": "point", "location": [-600, -420, 200], "intensity": 2000, "radius": 900, "color": [1.0, 0.6, 0.25], "name": "torchlight_L1" },
+    { "type": "point", "location": [600, -420, 200], "intensity": 2000, "radius": 900, "color": [1.0, 0.6, 0.25], "name": "torchlight_L3" },
+    { "type": "point", "location": [-600, 420, 200], "intensity": 2000, "radius": 900, "color": [1.0, 0.6, 0.25], "name": "torchlight_R1" },
+    { "type": "point", "location": [600, 420, 200], "intensity": 2000, "radius": 900, "color": [1.0, 0.6, 0.25], "name": "torchlight_R3" },
+    { "type": "spot", "location": [1800, 0, 600], "rotation": [-90, 0, 0], "intensity": 6000, "radius": 1600, "color": [0.9, 0.85, 0.7], "name": "altar_spot" }
+  ],
+  "atmosphere": {
+    "fog_density": 0.01,
+    "fog_color": [0.5, 0.5, 0.55],
+    "time_of_day": 11.0,
+    "ambient_music": "temple_ambient"
+  }
+}

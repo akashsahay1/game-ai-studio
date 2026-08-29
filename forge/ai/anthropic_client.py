@@ -27,7 +27,7 @@ class AIClient:
 
         self.client = Anthropic(api_key=self.api_key)
         self.async_client = AsyncAnthropic(api_key=self.api_key)
-        self.model = "claude-sonnet-4-20250514"  # Latest Sonnet model
+        self.model = "claude-sonnet-5"  # Latest Sonnet model
         logger.info("ai_client_initialized", model=self.model)
 
     def generate(

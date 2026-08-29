@@ -1,44 +1,31 @@
 [tool.poetry]
-name = "ai-game-studio"
+name = "level-forge"
 version = "0.1.0"
-description = "AI-powered game creation platform that generates playable games from natural language descriptions"
+description = "A level creator for Unreal Engine 5: author and tweak levels in a simple tool; the Unreal bridge assembles them into real photoreal UE5 levels."
 authors = ["Akash"]
 readme = "README.md"
-packages = [{include = "orchestrator"}, {include = "agents"}, {include = "engines"}]
+packages = [{include = "forge"}]
 
 [tool.poetry.dependencies]
 python = "^3.11"
-ollama = "^0.4.4"
-psutil = "^6.1.1"
-pydantic = "^2.10.4"
-pyyaml = "^6.0.2"
-aiohttp = "^3.11.11"
-structlog = "^24.4.0"
-python-dotenv = "^1.0.1"
-pillow = "^11.0.0"
-pygame = "^2.5.0"
+# All optional per feature; the core schema + bridge need none of these.
+ollama = {version = "^0.4.4", optional = true}
+anthropic = {version = "^0.39.0", optional = true}
+structlog = {version = "^24.4.0", optional = true}
+python-dotenv = {version = "^1.0.1", optional = true}
 
-[tool.poetry.group.optional.dependencies]
-# Optional: For those who want to use paid APIs instead of local models
-anthropic = "^0.39.0"
+[tool.poetry.extras]
+ai-local = ["ollama", "structlog", "python-dotenv"]
+ai-claude = ["anthropic", "structlog", "python-dotenv"]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.4"
-pytest-asyncio = "^0.24.0"
-black = "^24.10.0"
 ruff = "^0.8.4"
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
-[tool.poetry.scripts]
-ai-game-studio = "orchestrator.main:main"
-
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-
-[tool.black]
-line-length = 100
-target-version = ['py311']

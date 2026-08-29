@@ -1,0 +1,1125 @@
+
+0:00
+Hello friends, welcome back. This is Omit from Magnet and today we are going to create this nice metahuman animation
+0:05
+inside Unreal Engine 5.8. So first take a look what we are going to create today.
+0:25
+Heat.
+0:37
+Heat.
+0:46
+[music]
+0:58
+Heat. Heat.
+1:04
+[music] Heat. Heat.
+1:22
+[music]
+1:34
+[music]
+1:40
+Heat. Heat. [music]
+2:01
+So before we start, if you are new to this channel, I recommend to check my videos and if you find those videos useful, please do subscribe this channel
+2:07
+and turn the notification on. And here I'd like to shout out for all those people who has already joined me as a member. So if you really want to support
+2:14
+me, you can also join me as a member. So let's get started. So before you open our engine version, make sure that you
+2:20
+go over here and go to the options and you tick on this metahuman creator code
+2:26
+data. Just take this on and then just click on this apply and it will download the additional 33GB file for Metahuman
+2:33
+and then we launch our Unreal Engine. Then we click on this new project and I go to this games option here and I
+2:39
+choose the third person template and here I name my project as tutorial and click on this create. And after launch
+2:45
+we're going to enable the metahuman plugins. So for this we go to the edit then we go to the plugins
+2:51
+and here in the search bar we type for metahuman and we have to enable all these plugins related to metahumans
+2:58
+here. So just stick this on.
+3:08
+Okay. And then we have to restart our engine again. Just click on this restart now. And after restart, we close this
+3:15
+plug-in bar. And now we're going to create our metaum. So we go to this
+3:20
+content folder here. Then we come over here and right click and create a new folder.
+3:27
+And we name this folder as metahuman. Then we double click to open this folder. And here we right click and then
+3:33
+we go to this metahuman and we click on this metahuman character
+3:38
+and we name our metahuman as actor. Then we double click to open this metahum. So
+3:43
+here is the metahuman window. We place it here. And again we have to enable
+3:49
+some missing plug-in. Just click on this enable missing. And after that we have to restart our engine again. Just click
+3:56
+on this restart now. And also we save our progresses. And after restart we again open our actor.
+4:06
+Okay. So this is our meta and now we're going to design this. So in order to design it very quickly we go to the
+4:12
+presets and here from we can choose any presets. So in my original video I used this
+4:18
+preset called this bruce. So we select this one and just click on this apply preset. So this is our pre-made metahum.
+4:25
+And now we're going to design it little bit. So we go to this materials. And first we're going to change the skin
+4:30
+tone. Just click on it. And then we're going to darken the skin tone a little bit. And then we close this window. And
+4:38
+now we're going to put some wrinkles over this skin. So if we zoom out the character here
+4:47
+and here you can see the body texture like this. So if I go to this body texture index and we increase it all the
+4:53
+way eight here you can see some of the sprinkles over this body here. So if we remove the outfit you can see it
+4:59
+properly. So I go to the outfit clothing and go to the preview and we go to this drop-own menu and click on this hidden.
+5:06
+So if I go to this body texture index and we decrease the value here, you get the smooth skin here. But I want the
+5:12
+wrinkle skin here. So we just increase it all the way eight. And then we go
+5:18
+down here and we put some of this facial spot here. So if we zoom into the face
+5:23
+here, okay? And then we select this preset here. So we get those spots on the face
+5:30
+here. Then we go to this hair and clothing. And here we're going to change the beard first. So we go down here
+5:40
+and we select this preset here. Just double click to select this one. Okay. So in that way we get this kind of beard
+5:46
+on our character. Okay. And also we're going to change the hair. So we go up
+5:52
+and we go to this hair section and we go down here and we're going to remove the
+5:57
+hair. So we select this one. So this is our character. But now we're going to put the clothing here. So for the
+6:04
+clothing, I'm going to download a cloth from Fab Marketplace. So for the outfit, I'm going to use this outfit called this
+6:11
+poorman outfit. And this outfit is compatible with Metahuman. So you can see the Metahuman logo over here. So
+6:18
+just click on this add to project. And this asset is absolutely free. Just click on this add to project.
+6:25
+And when you download any outfit which is compatible with Metahuman, you will get this window here. So we don't need
+6:31
+to change anything. Just click on this cross here and also you close this fab window. And now if we go down here
+6:41
+you will get this outfit clothing section here under this hair and clothing. So we're going to put the
+6:47
+downloaded cloth to our character. So for this we go to this content
+6:52
+browser and you go to this fab folder here. Go to this metahuman folder and
+6:57
+here is the cloth. And if you hover over this asset, you will see that this called this metahuman wardrobe item. So
+7:03
+we selected this asset and just drag it over here. So here is the output. And now first we're going to remove our
+7:10
+existing cloth. So we go to this existing cloth and just double click to remove it.
+7:16
+Then we're going to put our new cloth over this metahuman. So just double click and also we go to this outfit
+7:22
+clothing and go to the preview and go to this drop-own menu and just click on this visible.
+7:29
+So in that way we can easily put this outfit over our character here. So we
+7:34
+have completed our metahuman design and now we're going to download all the textures. So we go to this download
+7:40
+texture source. Just click on it and in that way it will download all the
+7:45
+textures in a high quality. Then we're going to rig our character. So we go to
+7:50
+this create full rig. So we have successfully rigged our character. And now we can place some of
+7:57
+the preset animation. So we go to this body animation and we go to this body template animation.
+8:04
+And here from we can choose any animation here. So maybe we can choose this one. And now if we play and also we
+8:11
+go to this face template animation and we choose the same preset here.
+8:17
+So we get this kind of animation here. So we get this kind of animation here or
+8:24
+maybe we go to this body animation and we select maybe this one. So we can play
+8:30
+the animation after the rig here and after that we go to the assemble here and we click on this assemble here and
+8:37
+after assemble we're going to export our character. So we go to the export and here from we can select the export path.
+8:43
+So we select our metahuman folder for our character. and click on this select folder and then
+8:49
+just click on this export DCC package and if you have any message like this just click on this import and also click
+8:55
+on this import and click on this cancel here. Okay. So we have successfully create our metahuman. So we close this
+9:03
+metahuman window and we go to this metahumans folder and then we go to this
+9:08
+actor folder here and here is our character. So we bring our character to our scene. So this is our metahuman
+9:15
+character. Okay. And now we're going to make the cloth simulation for our character. So if our character work the
+9:22
+cloth also move with the motion here. So for this we go to this clothing folder
+9:27
+here. Just double click to open. So here is the cloth. And if you hover over this asset, you can see that it is a skeletal
+9:33
+mesh. So we going to use this skeletal mesh cloth asset to make the cloth simulation. So for this we right click
+9:40
+over here and we go to the physics and we go to this chaos cloth and we select the cloth asset and we name it as outfit
+9:47
+and a pop-up will appear and we select the skeletal mesh cloth and just click on this okay and then we double click to
+9:54
+open this cloth asset. So here you can see that the nodes here. So first we go over here with the first node which is
+10:01
+called this skeletal mesh. Just selected this node here and here we're going to import our cloth. So we go to this
+10:08
+content drawer and we go to this metahumans folder go to the actor and go
+10:14
+to the clothing folder and here is our skeletal mesh of our cloth. So we select this cloth and then we come over here
+10:21
+just click on this arrow and here we get our cloth here. Then we go to the
+10:27
+skeletal mesh render node and we do the same thing. So we go over here and just click on this arrow switch
+10:34
+and we import the exact same skeletal mesh cloth here. Then we go over here
+10:43
+and we have this node called this set physics asset. Just select this node here. And here we going to assign our
+10:49
+physical asset of our metahuman. So we go to this content drawer again and we
+10:55
+go to the metahumans folder. Go to the actor. Then we go to the body and we
+11:00
+select this physics actor and we just click on this arrow switch to assign the asset here. And after that we go over
+11:08
+here to this weight map max distance. Select this node here and we go to this output
+11:15
+name and we copy this max distance. Just Ctrl C to copy this and then we paste it
+11:22
+to this input name. And then we go to this transfer type. go to this drop-down
+11:27
+and we select the use 3D sim and then we go to the simulation tab and we change
+11:32
+this from 2D sim to 3D sim. So this is our output here. So we come
+11:41
+over here and here we're going to paint our cloth
+11:48
+here. So maybe we can make some room here. And here we're going to paint the
+11:53
+part of this cloth which we want to move when the character moves. So first we're
+11:58
+going to select the brush. And we select the replace option here. And here from we can also decrease the value. So maybe
+12:06
+we can put 0.1 here. And also we decrease the fallop here.
+12:14
+And then also we go to the radius and we decrease the value. So as you can see that the brush size is too high. So
+12:20
+we're going to decrease the value here. Okay. So maybe we can put seven here.
+12:30
+Okay. And now we're going to start painting. So I just want to move the scarf here. So we just going to paint
+12:37
+the scarf. So we just select the scarf and just paint it here.
+12:48
+Okay. And I want to just move this lower part here.
+12:54
+Okay. And also we can blend this area here. So we go to the value and we're
+13:00
+going to decrease the value to maybe 01. And then we start painting here like
+13:08
+this.
+13:15
+And also we increase the follow-up to all the way one here.
+13:21
+So we get a smooth transition here.
+13:28
+And after the paint, we select the relax tab here. And we go to the value and we
+13:33
+increase the value all the way one. And then we're going to paint it again to make the smooth painting here.
+13:43
+And when you're satisfied with the painting, just click on this accept. And finally, we're going to save this.
+13:51
+And then we close this window. And now we're going to apply this chaos cloth to our metahuman. But as you can see that
+13:58
+our metahuman already have the clo. So we're going to render our metahuman again without the cloth. So for this we
+14:04
+go to this metahumans folder and again we open the metahuman character. So double click to open. So here is the met
+14:12
+that we built earlier. Then we go to this hair and clothing tab again. And we
+14:17
+go down here and here we going to remove the cloth. So we just double click to remove the
+14:23
+cloth here. And again we're going to export our metahuman. So first we go to this assembly and again we assemble the
+14:31
+actor and after assemble again we go to the export and again we select the path
+14:37
+and we select the metahuman folder and then we export again and we do the same
+14:42
+thing here. Just click on this import. Okay. Then we close the metahuman creator and we go to the metahumans
+14:48
+folder. Go to the actor and here we have our character without
+14:54
+the clo here. So we bring our character over here
+14:59
+and again we open our character blueprint and now we want to put our chaos cloth to our character. So we go
+15:07
+to the body and we go to this component and we just click on this add component
+15:12
+and here we search for cloth and we have the chaos cloth component. Just select this one
+15:20
+and we name it as cloth and here we're going to assign our chaos cloth. So we select the cloth component here and we
+15:26
+go to his details panel and we go down and under this cloth component we have
+15:32
+the asset slot. So we go to this content drawer and we select our kiosk cloth
+15:38
+outfit asset and then we go over here and just click
+15:43
+on this arrow switch here and then we go to this viewport here and here we have the cloth which is perfectly fit on our
+15:50
+metahuman body here. Okay. And also we go to this LOD sync
+15:56
+option here. And make sure that you change the force LOD to zero here. And
+16:02
+then we compile this and also close this. So this is our final metahuman
+16:08
+that we are going to use in our scene. So we just bring it to our scene here. So here it is. And also we have the
+16:15
+chaos cloth to our character. So now we're going to test the wind system that how our cloth react with the wind. So
+16:22
+for this we go to this box option here and in the search bar we type for wind and we have this wind directional source
+16:31
+and now we going to bring our wind actor over here and now in order to test the
+16:37
+wind we go to simulate our scene. So we go to this threeline option and just click on this simulate.
+16:46
+And now you can see that our cloth is moving here. And in order to increase the wind, we go to this outliner section
+16:52
+and search for the wind. So here is the wind directional source. Selected this one. And then we go to this details
+16:59
+panel. And in this strength, we're going to increase the strength. And also we're going to increase the speed here.
+17:07
+And also we can change the direction. So we press E. And we can also change the
+17:13
+direction of the wind here. So in that way you can see that we can
+17:19
+make the cloth simulation by using the chaos cloth simulation. And if you think that the simulation is too weird here we
+17:26
+can decrease the simulation amount. So for this we can stop the simulation here. Then we go to this clothing folder
+17:33
+here and also we're going to reopen the outfit cloth. Then we go to the wet map
+17:40
+node here. And also we go to this visualation tab
+17:46
+and we select the 3D seam here. And then we're going to repaint the cloth here.
+17:52
+So in this time we going to decrease the value. So we select the replace option
+17:57
+here. And we go to the value and we put the value of 01 over here. And again
+18:04
+we're going to start painting.
+18:09
+So we put little bit of simulation to the cloth. So we put very less value over here or maybe we can put little bit
+18:17
+value over here. So maybe we can put 03 here.
+18:23
+Okay. Then we go to the relax tab and we increase the value all the way
+18:29
+one and we smooth the painting here.
+18:34
+Okay. And when we satisfied just click on this accept
+18:40
+and also we save this then we close this and it will update
+18:46
+automatically over here. So now if we go to the simulation tab and we simulate this
+18:53
+and now we have subtle wind animation here. So maybe we can increase the wind
+18:58
+speed over here. So we go to the strength and we put 10 over here. And also we go to the speed and also we put
+19:05
+the value of 10 over here. So you can get little bit of wind animation over this cloth here. And I think this is
+19:11
+look nice. So I stop this simulation over here. Okay. So we have done our metahuman as well as the cloth. And now
+19:18
+I'm going to download an environment. So we can make the whole animation here. So for this we go to the window and go to
+19:25
+the fab. So for the environment I am using this temple of Cambodia and you can also use another environment if you
+19:31
+want that process will be very same. Just click on this add to project and after download we will find this folder
+19:38
+called this temple of Cambodia. Then we go to the demo folder here and go to the maps. So I'm going to use the interior
+19:45
+of the temple. So just double click to open this interior folder and also open the map. So here is the map and maybe we
+19:54
+place our camera over here.
+20:00
+Okay. And now we're going to put our metahuman over here. So we go to this
+20:05
+content browser and we go to this metahumans folder. Then again we go to the actors folder. And here is our
+20:11
+metahuman blueprint. So we bring our metahuman over here.
+20:17
+And we're going to rotate our metahuman 90°.
+20:23
+And also we can make a camera for our scene. So we go to this box option and
+20:28
+we go to the cinematic and create a cine camera actor. And also create a sequence for our
+20:34
+scene. So we go to the sequencer tab and click on this add level sequence
+20:40
+and we name it as a tutorial sequence and click save. Then we're going to bring our camera to this sequence here
+20:54
+and also reposition our camera to the character here.
+21:05
+And we change the camera focal length. Maybe we put 15 over here.
+21:11
+So we can get a wide-angle lens here. And also we select our camera component
+21:16
+and we go to the details panel. Then we go to the film back option and we go to this drop-own menu and select the 16 is
+21:23
+to9 DSLR. Then we bring our camera over here.
+21:32
+Then we go to the details panel and in the search bar we type for exposure and under this exposure we go to this
+21:38
+metering mode. enable this option and also enable the exposure compensation. Then we go to this metering mode and go
+21:44
+to this drop-own menu and select the manual and then we're going to increase the exposure compensation.
+21:53
+So maybe we can put 20 over here or maybe 18 here.
+22:02
+Okay. And also we go to this current aperture value. We're going to decrease the value.
+22:11
+Okay. So this is our character over here.
+22:17
+Okay. And now we're going to put a animation to our character. So first I'm going to show you that how you can put
+22:23
+the mixo animation to the metahuman. So this is the site for mixo. And in order
+22:28
+to download the animation first you go to this browse animation tab here.
+22:35
+And here from we can get so many animations here. So I'm going to use this walk animation here. And in order
+22:41
+to download it in a in place animation just click over here.
+22:46
+So in that way we can download this in place animation here. So in order to download just click on this download
+22:52
+here and don't need to change anything here. Just click on this download. So this is our downloaded animation and now
+22:58
+we're going to bring this animation to our scene. So we go to this content browser here
+23:04
+and go to this content folder and here we're going to create a new folder
+23:10
+and we name it as animation. Then we open this folder and here we're going to bring our animation.
+23:17
+So just drag this animation over here
+23:24
+and we don't need to change anything. Just click on this import. So here is the animation sequence. So if you open
+23:30
+this animation, you can see the animation over here. And
+23:36
+now we're going to retarget this animation to our metahuman skeleton. So for this, we right click over this
+23:42
+animation and just click on this retarget animation. Then in the target section, we're going
+23:49
+to assign our metahuman skeleton. So in the drop-own menu, we going to find our
+23:55
+metahuman character. So here is the SKM actor body mesh
+24:00
+and then we double click on this animation here and here you can see that we have successfully retarget the
+24:06
+animation from the mixo character to our metahuman character. Then just click on this export animation
+24:12
+and here we're going to select the folder where we want to save the animation here. So I select the metahumans folder and just click on this
+24:19
+export and also click on this export here.
+24:25
+Okay. Then we close this window and now we're going to put this metahuman animation to our character here. So for
+24:31
+this we go to the sequence and we're going to bring our metahuman character to our sequence. So we select our
+24:38
+metahuman character from our viewport. Then we go to the add and then we go to
+24:43
+this add actor track and just select the BP actor here. And when we bring our
+24:48
+metahuman blueprint to our sequence, it also brings the metahuman control rig. So we don't need the metahuman control
+24:55
+rig. So we just select those control rigs and just press delete. Then we go
+25:00
+to this body and we go to this plus switch and we go to this animation and
+25:06
+we select the walk animation here. So in that way we get this walk animation here
+25:12
+and also we're going to extend the animation. Okay. So this is the animation and now
+25:19
+we're going to animate the position of the character. So we go to the very first frame and we go to this BP actor
+25:26
+here and go to the plus switch and put a transform option over here. So here is
+25:32
+the transform option and we make a key frame here and we also change the key frame interpolation method. So we right
+25:39
+click on this key frame and we make it linear and also we go to the default interpolation method and we select the
+25:45
+linear method and also make a auto key frame switch here. Then we go to the very end frame here and we change our
+25:54
+character position here. And now if we play
+25:59
+we get this work animation here. Okay. So we go to our selection mode. So here
+26:05
+you can see that we have successfully animate our metahuman character. And in my original video I make a POV shot of
+26:11
+the character. So I'm going to show you that how we can make that. So for this I go to the cinematic camera and go to the
+26:18
+plus switch and we go to the attach and we select this BP actor here and here I
+26:24
+select the face and in the search bar we type for head and I select the headbone here. Okay. And then we again select our
+26:33
+camera and we reset the location and we change our camera position.
+26:42
+Okay, just like that. and also we move our camera.
+26:47
+Okay. So in that way our camera is attached with our character head. So if we just
+26:54
+disable the camera and if we press G you can see the camera
+27:01
+here. So now if we play you can see that the camera also move with the character here. So again we activate our camera
+27:08
+and now if we play you can see that we get this kind of nice POV shot here.
+27:14
+Okay. So maybe we can also decrease the camera focal length so we can get more
+27:19
+wideangle shot here. And also maybe we can delete those key frames here.
+27:28
+Okay. And also we go to the very first frame. And first we move our camera down
+27:34
+like this. So we can see the character leg and hands here.
+27:42
+So we go to the very first frame and make a key frame to the camera transform switch here
+27:49
+and in the few frame we animate our camera here
+27:55
+and also we change the interpolation method to cubic.
+28:01
+Okay. So this is how we can make this kind of nice POV shot. So maybe we can zoom our
+28:08
+camera little bit here. And we increase the camera aperture here.
+28:15
+Okay. So now if we play you can get this kind of nice camera animation here.
+28:22
+So this is how I make the POV shot in my original video. And now I'm going to show you that how you can make your
+28:28
+custom metahuman animation. So for this we have to download a plug-in for our engine. So this is the plug-in for
+28:34
+Unreal Engine and it is only work in Unreal Engine 5.8 and the higher version and by using this plug-in we can
+28:41
+transform any animation to our metahuman by using a simple video and in order to
+28:47
+install we click on this install to project and after install the plug-in we have to restart our engine. Just click
+28:53
+on this restart now and after restart we again open our level.
+28:59
+So we go to this temple of Cambodia folder and go to the demo map
+29:05
+and open the interior map here and also open the sequence.
+29:14
+And now we're going to import the video and from which we extract the animation. So in order to import the video we go to
+29:20
+the tools and we go to this live link hub. So this is the live link hub. So first
+29:27
+we go to this drop-own menu and we select the capture manager and we go to this add and we select the
+29:34
+mono video inest and then we select the mono video ingest and also select the directory where we
+29:41
+have our video. So here is our video. So first we select our video and just click on this add to
+29:48
+queue and then we start the process by clicking over here and after complete we
+29:53
+close the live link hub and now we're going to make a metahuman
+29:59
+performance. So for this we go to this metahumans folder and we right click go
+30:04
+to the metahuman and create a metahuman performance. Then we're going to open the metahuman performance and first
+30:11
+we're going to import the footage. So we go to the footage capture and go to the drop-own menu and we select our footage.
+30:19
+So this is the footage. So in this video I hold a stick so we can put something in post. And then we go down here
+30:28
+and here we have the body tracking option. Just enable it.
+30:36
+Okay. So here we have this kind of skeleton system here. Then we just click
+30:42
+on this process and it will take few times to process the video. And after process as you can
+30:49
+see that this is how our animation looks like. So if I play it from here
+31:05
+and now we're going to export the animation. So we go to the export animation and also we're going to name
+31:11
+the animation. So I name it as a walk loop around and just click on this save
+31:17
+and click on create and also click on this yes add compatibility. Okay. So we
+31:22
+successfully transfer our movement to the metahuman skeleton and then we just
+31:27
+close this window and then again we go to the sequencer and also we're going to
+31:32
+unlink our camera from the metahuman. So we go to the cine camera actor and go to
+31:39
+the attach tab and we're going to delete the attachment here. Okay. And then again we're going to
+31:45
+reset our camera position. So we select our scene camera actor and we go to the details panel here and we reset the
+31:52
+location. And also we disable our camera.
+32:02
+And we select our camera. And then we find our camera over here. And then we just reposition it.
+32:19
+Okay. And also we rotate our camera.
+32:24
+and also reset the rotation.
+32:30
+Okay. So now we're going to reposition our character as well. So first we're going to delete the key frames that we
+32:37
+put on our character. So we go to this BP actor here and we go to the transform
+32:43
+and we delete all the key frames. And also we delete the work animation.
+32:51
+And then we going to reposition our character. So maybe we can put our character over here.
+32:59
+And also we move our camera.
+33:18
+And we put our character over here. And also we go to the camera and we're
+33:25
+going to decrease the camera aperture.
+33:33
+Okay. So this is our character and also we're going to reposition it over here.
+33:44
+Okay. So now we want to put our new animation to our character. So we go to
+33:49
+the BP actor, then we go to the animation, go to the plus switch, and here is the animation that we just
+33:56
+created. And also we go to the camera and we
+34:02
+delete all the key frames. So we go to the camera transform and we
+34:07
+delete all the key frames here. Okay. So now if we sc through time
+34:17
+you can see that we create this kind of nice animation here and also we going to
+34:23
+increase the timeline here. So we're going to increase the timeline.
+34:30
+So this is our enter animation. So, we're going to extend our timeline and also we extend the camera cut.
+34:40
+Okay. So, now if we play
+34:58
+Okay. So as you can see that we successfully import the animation to our character and now we're going to
+35:03
+reposition our character so we can make a scene here. So, we select our
+35:09
+character here and we drag our character over here
+35:20
+and we reposition the character over here
+35:29
+and also we disable all the snapping here.
+35:36
+Okay. So, let's see.
+35:54
+Okay. So, we reposition our character over here. And also, we going to zoom our camera a little bit. So, we go to
+36:01
+the camera and we're going to zoom our camera here.
+36:12
+And also we're going to focus on the character. So we go to the camera component
+36:18
+and we go to his details panel and we go to the focus setting and we're going to
+36:23
+draw the debug focus here and we're going to change the focus distance here.
+36:31
+Okay. So now our character is in focus.
+36:53
+Okay. So now we're going to put a fire torch over this hand here. So for this
+36:59
+I'm going to download a Niagara fire system. So for the Niagara fire system, I'm
+37:04
+going to download this asset. And after download, we have this medival swear dungeons. And inside this folder, we go
+37:12
+to this Niagara system. And we have this flame here. Just double click to open.
+37:17
+So we're going to use this Niagara system for fire torch. So in order to
+37:23
+make the complete torch, we're going to create a blueprint. So we just right click and create a blueprint class and
+37:29
+we create a actor and we name it as a fire torch and then we're going to open this and here first
+37:36
+we're going to put a fire torch here. So for this we go to content browser and
+37:42
+then we go to this temple of Cambodia and we enable the static mesh filter and
+37:47
+if you not have any filters over here just go to this threeline option and here from you can enable the filters
+37:52
+here. So for the static mesh, we're going to enable this filter. And then we go down to find a fire torch
+37:59
+here. So we have this nice fire torch here. Just select this one. And also we
+38:06
+go to this add. And here we type for static mesh. And we select the static
+38:11
+mesh from here. So here is our fire torch. And now we're
+38:16
+going to put the Niagara system on it. So also we go to the add and we search
+38:22
+for the Niagara particle system. So here is the Niagara particle system
+38:29
+and then we go to the details panel and here we're going to assign the fire particle system. So again we go to this
+38:35
+content drawer and we disable the static mesh filter and we go to this medal
+38:40
+dungeons here. Then we go to this Niagara system and here is the particle system. So just bring this particle
+38:47
+system over here. And then we're going to reposition it.
+38:52
+So we come over here
+39:00
+and also we're going to rotate this fire torch here
+39:06
+and we select this particle system.
+39:14
+Okay. So we put the fire on this torch here. And now we're going to put the
+39:19
+light here. So for the light, I'm going to use the point light. So we go to the add and search for light. And we have
+39:25
+this point light here. And we're going to reposition the light over here.
+39:32
+And we're going to change the light color. So we go to the details panel and we change the light color to kind of
+39:38
+orangish color here.
+39:46
+Okay. And we save this. And then we also going to compile this blueprint.
+39:55
+And we close this window. So this is our fire torch. And now we're
+40:00
+going to bring this fire torch to our scene here. So we place our torch over here. And as you can see that the
+40:07
+exposure is too high. So we go to the sequencer and we go to the camera and we
+40:13
+increase the camera aperture value here. Okay. And then we select this blueprint
+40:24
+and we place it here. Okay. And also we're going to link it to our character
+40:29
+hands. So for this we're going to bring this blueprint to our sequencer. So we
+40:34
+go to our sequencer here and then we go to the add and we go to the add actor
+40:41
+track and we select our fire torch. So here it is
+40:47
+and then we're going to attach this fire torch with the hand here. So for this we go to the plus switch and we go to the
+40:54
+attach and then we're going to select the BP actor and then we go to the body and in the
+41:02
+search bar we type for hand and we're going to and we're going to attach this asset to the right hand here. So, we're
+41:09
+going to select the hand R
+41:14
+and then we select our asset and we go to the details panel here and we go up
+41:20
+and we're going to reset the location here. So, reset it and then we're going to reposition it.
+41:27
+So we come over here and also maybe we go to our camera and
+41:36
+select the camera component and we're going to decrease the camera exposure. So we search for exposure and we
+41:42
+decrease the exposure to 10 here and also we decrease the camera aperture
+41:50
+and then we're going to reposition the fire torch here.
+42:00
+Maybe we can decrease the scale of the fire torch. So, we're going to open the
+42:05
+blueprint. So, we go to the content browser and we open the blueprint here
+42:13
+and then we go to the view port and we go to this fire torch here or select the
+42:19
+SM fire torch and then we're going to decrease the scale here. So we go to the scale and enable the uniform scale
+42:25
+switch and we decrease the value to 7 here.
+42:31
+Okay. And then also we select this fire Niagara system and we dip it down here.
+42:41
+And then we compile this and also close this.
+42:49
+And now we can reposition the fire torch here.
+42:56
+And also we're going to use the local coordinate here.
+43:03
+Okay. And also as you can see that our fire changes the position here. And in
+43:08
+order to reposition the fire, we go to the blueprint. And then we go to a details panel here and also clear the
+43:15
+search bar. Then we go to this Niagara system and we going to reposition the
+43:21
+Niagara system here.
+43:28
+And now if we go to the sequencer and if we play as you can see that our fire torch is
+43:35
+moving but one problem is here that our fire is not update the position in real
+43:40
+time. So in order to fix that we're going to open the Niagara system here. So here is the system. So double
+43:47
+click to open and then we're going to select this
+43:52
+particle system and we enable the local space. Okay. Then we compile this and also save
+44:00
+this. Then we close this window.
+44:06
+And now if we play you can see that our fire is changed the position accordingly
+44:12
+but not in the desired position. So again we're going to reposition the fire here. So again we select the fire torch
+44:20
+and we go to the details panel. Then we go to the Niagara and we press G and we
+44:27
+going to reposition the particle system here.
+44:36
+Okay, just like that. And now if we play.
+44:56
+Okay. So now if you play as you can see that the fire stays in
+45:02
+the top here but sometime when the character lower this fire torch the fire
+45:08
+is change its position. So we're going to fix that. So in order to fix that first we going to change the pivot point
+45:15
+of the Niagara system to the bottom of this Niagara system. So in order to do that we're going to open the Niagara
+45:21
+system. So we open the Niagara system from here.
+45:27
+And also we're going to open the blueprint. So we go to this content browser and we open the blueprint here.
+45:35
+So here is the fire touch blueprint and we're going to dock this blueprint over here and we go to the viewport
+45:43
+and then we zoom in over here. So as you can see that
+45:51
+here is our particle system. So the pivot point of this particle system is present at the middle of this particle
+45:57
+system. But we want this pivot point at the bottom of this particle system. So
+46:02
+in order to do that we go to this particle system and then we click on this particle system here
+46:09
+and we make some room over here. Okay. Then we
+46:21
+then we go down and we go to this sprite renderer
+46:28
+sprite rendering and we expand this and here we find this option called this
+46:33
+default pivot. So the option name is default pivot in UV space and we're going to make some
+46:40
+room here. And now we're going to change the value here. So we press and hold the control key on the keyboard and just
+46:47
+change the value here. So now in that way if I put 65 or 64
+46:57
+here
+47:02
+the pivot point stays at the bottom of this system. Then we're going to reposition the particle system here.
+47:13
+Okay. Then we compile this and we close this Niagara system as well
+47:18
+as compile this blueprint. And then we close this blueprint.
+47:24
+And now if we select our fire torch here and press G. And then we go to this
+47:29
+details panel and we go to this Niagara system. And now we have to reposition it
+47:35
+one more time.
+47:43
+Okay. So now let's play. So we go to the sequencer and we press G. And now if we
+47:49
+play, you can see that our fire is stays in a same place here. And also maybe we
+47:55
+do some of the adjustment to the system again. So we press G.
+48:06
+Okay. And also we select the light here and also change the light position.
+48:19
+Okay. So now if we press G
+48:28
+as you can see that our fire look nice here. But one thing you have noticed that the
+48:34
+resolution of the fire goes low. And also it fixes over time.
+48:41
+Okay. And also we're going to put some flickering to our light here. So for this we're going to make a material
+48:47
+function for this. So we go to this content browser and we go to this content folder. And here we're going to
+48:54
+make the material. So we just right click and create the material and we
+49:00
+name it as a light material. And then we're going to open this material. Then we're going to select this material and
+49:06
+we go to this material domain and we go to this drop-own menu and we select the
+49:12
+light function here. And then we're going to create a time node here. So just right click and search for time.
+49:18
+Here it is. And then we're going to make a scalar parameter node. So we press S and click
+49:25
+and we name it as a frequency. And also we're going to need a multiply
+49:30
+node to connect these both node. So, we press M and hold the M key on the keyboard and just click. And then we're
+49:38
+going to connect the time node to the A and the frequency node to the B here.
+49:44
+And then we make some room over here.
+49:52
+And then we need a sign node. So, just right click and search for sign.
+50:00
+And we connect it here. And one more node we need call this frack. So right click and search for
+50:07
+frack and we connect it here. And then finally we connect it with this emitter color here. Okay. And here we're going
+50:15
+to put a value. So maybe we put 0.5 here. And then we apply this
+50:24
+also. Save this. Then we're going to close this material.
+50:29
+And now we're going to make a metal instance. So just right click and create a material instance.
+50:37
+And now we're going to apply this material to the light here. So we select our light. Then we go down here.
+50:45
+And here we have this light function material slot. So just bring this material over here.
+50:52
+And now in that way we get this kind of light flickering here. So we're going to adjust the flickering. So double click
+50:58
+to open this metal instance and we're going to increase the frequency. So we enable this parameter
+51:06
+and we maybe increase it to one here. So we get this kind of flickering here
+51:12
+and we save this. And now we're going to duplicate this
+51:18
+light here. So right click and we duplicate. And in the second copy we're going to
+51:24
+disable the material function. So we have a linear light as well as the flickering light here. But we're going
+51:31
+to decrease the intensity amount of the both light here. So to select the light and we go up
+51:37
+and we're going to decrease the intensity.
+51:47
+Okay. And also we want to select the first
+51:53
+light here. And also we decrease the intensity here.
+52:05
+Okay. So we have this kind of subtle
+52:11
+flickering to the light here. And also we're going to change some settings to the light. So we going to select the
+52:17
+light here or both light here. And then we go to the source radius and we're going to put some value. So maybe we put
+52:24
+10 over here. So we get a softer shadow here.
+52:32
+Okay. Maybe we can increase the value to maybe 50 here.
+52:39
+Or maybe not that much. So we're going to put 10 over here. Okay, 10 look nice.
+52:46
+And also we're going to put some volutric scattering to the light here. So we're going to put maybe five here
+52:55
+or maybe two here. Okay. So we get little bit of volutric scattering here.
+53:03
+Okay. So this is how we can set up the light here. And now if we play the video
+53:09
+here.
+53:14
+And one thing you have noticed that we have this kind of shadow here. So in order to fix that we go to our camera
+53:21
+component and in the search bar we type for mega light and we want to enable the mega
+53:27
+light from here. So in that way the shadow also fixed here and also we can change the Niagara
+53:35
+particle position here. So again we select the Niagara particle here and we select the Niagara system here and we
+53:43
+just change the position little bit.
+53:57
+Okay. So now if we play
+54:05
+and one thing you have noticed that the texture of the fire is getting lower here because some optimization process
+54:12
+going on here. But when you render it in a high quality, the issue will be fixed. And now we will do some post-processing
+54:19
+here. So first we go to the outliner section and search for postprocess volume.
+54:25
+And we're going to delete this postprocess volume here.
+54:32
+And now we're going to do some changes to our camera. So we select our camera
+54:37
+component and we clear the search over here. And here first we go to this squeeze
+54:44
+factor here and we're going to increase it all the way. And then we go to the sensor width and we're going to divide
+54:50
+this value by two. So we type divide and two and press enter.
+54:57
+So in that way we get a little bit of anamorphic effect to our lens here. And also we're going to bring our character
+55:04
+in focus. So we go to select our camera component again and we go down and we go
+55:10
+to the focus setting and we enable the debug focus plane and then we going to
+55:17
+change the focus position here.
+55:25
+Okay. And then we go down here
+55:32
+and we go to this bloom effect. We enable the bloom effect and also change the method to convolution here and we go
+55:39
+to the intensity and maybe we can decrease the intensity little bit down here.
+55:46
+Then we go down here and we go to this chromatic abration and we enable the
+55:51
+intensity and the start offset value and we put the value of 0.5 and 0.5 here.
+55:58
+Then again we go down here. We go to the lens flare and we enable
+56:05
+the lens flare here. But we're going to decrease the intensity little bit down. So maybe we put 0.1 here.
+56:12
+Then again we go down. We go to the image effect and we enable the vignette effect little bit.
+56:18
+Then again we go down and we go to the film grain option and we enable the film grain intensity and
+56:26
+we put the value of 0.5 again. Okay. So in that way we get the grains here
+56:35
+and also we going to this camera aperture and we decrease the value here.
+56:41
+And this is how we make this kind of animation here. as well as we can put
+56:47
+some object to our character here and I also show you some of the problem solving for this Niagara particle
+56:53
+system. So I hope you get the idea and now finally we're going to make a nice camera animation around our character.
+57:01
+So maybe first we come over here
+57:09
+and then we go to very first frame here and we go to this camera transform
+57:14
+switch and make a key frame here. And then we go to the very end frame and we
+57:21
+move our camera over here.
+57:28
+And maybe place our camera here.
+57:35
+And now if we play
+57:44
+and here we can change our camera position again.
+58:11
+Okay. And then we're going to select all of the middle key frames here and we right click and we make it as a cubic
+58:18
+interpolation. And now if we play.
+58:35
+Okay. So in that way we get this kind of camera animation. But one thing we have missing that the camera shake. So for
+58:41
+the camera shake we're going to create a blueprint. So we go to this content browser and then we select this content
+58:47
+folder and we right click over here and we create a blueprint and then we go to this all classes and
+58:55
+in the search bar we type for shake
+59:00
+and we're going to select this camera shake base and click on this select. So
+59:06
+this is our shake blueprint. So we're going to name it as a shake. Then we're going to open this blueprint
+59:12
+and we make some room over here and we go to this root check pattern and we use this parallel noise camera shake
+59:19
+pattern. Then we go to this drop-own menu and we go to this timing and we go to the duration and we put the value
+59:25
+zero. Then we go to the rotation here and we're going to put some value over
+59:31
+here maybe one and we compile this. Then we place our camera shake blueprint over
+59:37
+here and we're going to apply this blueprint to our camera. So we go to the sequencer
+59:44
+and we go to this camera and we click on this plus switch here and we have this
+59:50
+camera shake option and we select the shake blueprint here and then we going
+59:55
+to extend this blueprint. Enter the timeline here.
+1:00:02
+Okay. And then we're going to play. But as you can see that our default camera
+1:00:07
+shake look like this. So we're going to change some values.
+1:00:14
+So first we go to this rotation frequency and we put the value of two here. And in the rotation amplitude we
+1:00:22
+put 0.5. And then we go to the pitch and expand this. And we're going to put the value
+1:00:28
+of maybe four here. and we decrease the frequency to.5
+1:00:40
+and we compile this. So this is how we get this kind of subtle camera shake as well. And maybe
+1:00:48
+we can decrease the frequency little bit down. So maybe we put 1.5 here.
+1:01:00
+Okay. And then compile this. And maybe we can zoom our camera a little bit. And
+1:01:06
+we fixed our interest to our character here.
+1:01:23
+And now we're going to animate the focus distance over time. So we go to the very first frame and we select our camera
+1:01:31
+focal length and also we go over here and enable the debug focus plane
+1:01:38
+and then we going to
+1:01:46
+and then we going to fix our focus on the character here.
+1:02:01
+Okay. And now we disable this focus plane. And in that way our character
+1:02:06
+always stay in focus here. So now if we play the video.
+1:02:37
+So we have done everything and now I'm going to show you that how you can render it in a high quality. So in order
+1:02:43
+to render it in high quality we're going to enable a plug-in called the movie render cube. So we go to the edit and we
+1:02:49
+go to the plugins and in the search bar we type for movie and we have this movie render Q plug-in.
+1:02:56
+Just enable it and also we enable the movie render additional render passes
+1:03:01
+and click yes. And then we're going to restart our engine. And we save our progresses. And after
+1:03:09
+restart, we close our plug-in bar and we reopen our level. So we go to this temple of Cambodia and we go to the
+1:03:15
+demo. Go to the maps and go to the interior map and we open the map here. And also we open the sequence. So we go
+1:03:23
+to this content folder. And here is our tutorial sequence. Just open the sequence here.
+1:03:29
+And we enable our camera. Okay. And now we go to the window and go
+1:03:36
+to the cinematic and we go to the movie render queue. And here we're going to add our sequence. So we go to the add
+1:03:44
+and we select our sequence which is the tutorial sequence. Then we go to the preset and we go to this unsafe config.
+1:03:51
+And first we're going to delete the JPEG sequence here. And we go to the settings
+1:03:56
+and we're going to add anti-aliasing. And here we're going to put the value of 16 here in the temporal sample count.
+1:04:04
+And we're going to override the anti-aliasing. And also we going to enable the warm-up
+1:04:10
+frames here. Then again we go to the settings and we go to this games overrides. And we don't need to change
+1:04:17
+anything here. Then again we go to the settings and we select the high resolution. And also we're going to
+1:04:23
+override the subsurface scattering. Then again we go to the settings and we're going to add the ex sequence. Then we go
+1:04:30
+to the output and here from you can select your output directory and then we
+1:04:35
+go to this output resolution and here from you can change the resolution if you want and also we going to enable
+1:04:42
+this use custom frame rate. So in that way we can change the desired frame rate here. So in general we're going to use
+1:04:48
+the 24 fps. So I just use the 24 APS here and just click on this except and
+1:04:54
+then just click on this render local and your EXR file will be ready. And if you want to know that how you can arrange
+1:05:00
+those EXL sequence into a video file, I have a dedicated tutorial on that. So I will give the tutorial link in my
+1:05:06
+description below as well as in the I button. So this is it and this is how I make my actual video. So I hope you get
+1:05:12
+the idea and I go through all the steps so you can understand properly. So if you like this video, I recommend you to
+1:05:17
+check my other videos and if you like those videos, please do subscribe this channel and turn the notification on. So
+1:05:23
+this is for today and I am Omit and you will see in my next video. So till then take care and bye-bye.
+1:05:58
+[music]
+1:06:07
+Heat. Heat. Heat. Heat.
+1:06:15
+[music]
+1:06:21
+[music] Heat.
+1:06:28
+[music]
+1:06:34
+[music] Heat.
+1:06:52
+[music]
+1:07:01
+Heat. Heat. [music]
+1:07:10
+[music]
+1:07:24
+Heat. [music] Heat.

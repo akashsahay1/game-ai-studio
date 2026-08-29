@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "name": "AncientTemple",
+  "theme": "ruin",
+  "description": "A long-abandoned temple of ancient power.",
+  "player_start": [
+    1200.0,
+    -600.0,
+    50.0
+  ],
+  "placements": [
+    {
+      "asset": "pillar",
+      "location": [
+        -1800.0,
+        300.0,
+        0.0
+      ],
+      "rotation": [
+        30.0,
+        -10.0,
+        0.0
+      ],
+      "scale": [
+        150.0,
+        10.0,
+        100.0
+      ],
+      "name": ""
+    },
+    {
+      "asset": "pillar",
+      "location": [
+        -1600.0,
+        -200.0,
+        0.0
+      ],
+      "rotation": [
+        25.0,
+        5.0,
+        0.0
+      ],
+      "scale": [
+        150.0,
+        10.0,
+        100.0
+      ],
+      "name": ""
+    },
+    {
+      "asset": "pillar",
+      "location": [
+        -1400.0,
+        300.0,
+        0.0
+      ],
+      "rotation": [
+        35.0,
+        -15.0,
+        0.0
+      ],
+      "scale": [
+        150.0,
+        10.0,
+        100.0
+      ],
+      "name": ""
+    },
+    {
+      "asset": "altar",
+      "location": [
+        -400.0,
+        -600.0,
+        200.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        800.0,
+        600.0,
+        200.0
+      ],
+      "name": ""
+    },
+    {
+      "asset": "torch",
+      "location": [
+        -1800.0,
+        300.0,
+        50.0
+      ],
+      "rotation": [
+        30.0,
+        -10.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        100.0
+      ],
+      "name": ""
+    },
+    {
+      "asset": "torch",
+      "location": [
+        -1600.0,
+        -200.0,
+        50.0
+      ],
+      "rotation": [
+        25.0,
+        5.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        100.0
+      ],
+      "name": ""
+    },
+    {
+      "asset": "block",
+      "location": [
+        -1200.0,
+        -400.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        100.0,
+        100.0
+      ],
+      "name": ""
+    },
+    {
+      "asset": "crate",
+      "location": [
+        -1800.0,
+        -600.0,
+        50.0
+      ],
+      "rotation": [
+        30.0,
+        -10.0,
+        0.0
+      ],
+      "scale": [
+        150.0,
+        100.0,
+        150.0
+      ],
+      "name": ""
+    }
+  ],
+  "lights": [
+    {
+      "type": "point",
+      "location": [
+        -1200.0,
+        -400.0,
+        200.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intensity": 2.5,
+      "color": [
+        1.0,
+        0.6,
+        0.25
+      ],
+      "radius": 800.0,
+      "name": "Ambient"
+    }
+  ],
+  "atmosphere": {
+    "fog_density": 0.02,
+    "fog_color": [
+      0.7,
+      0.9,
+      1.0
+    ],
+    "time_of_day": 18.0,
+    "ambient_music": ""
+  }
+}
